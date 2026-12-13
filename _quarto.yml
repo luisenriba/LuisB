@@ -3,18 +3,18 @@ project:
   output-dir: docs
 
 website:
-  title: "Your_Name - Data Science Portfolio"
+  title: "Luis Barranca"
   favicon: Images/favicon.png
   back-to-top-navigation: true
-  repo-url: https://github.com/username/username.github.io
+  repo-url: https://github.com/luisenriba/LuisB
   #repo-actions: [issue] #if you want to allow others to report issues on your site uncomment this line
 
   page-footer: 
     border: true
-    left: "Your_Name 2024©"
+    left: "© 2026 Luis Barranca"
     right: 
-      - icon: linkedin
-        href: Your_LinkedIn_URL
+      - icon: github
+        href: https://github.com/luisenriba
 
   navbar:
     background: primary
