@@ -1,7 +1,7 @@
 ---
-title: "Client Report - [Insert Project Title]"
-subtitle: "Course DS 250"
-author: "[STUDENT NAME]"
+title: "Client Report - Flights: Column Aggregation"
+subtitle: "Unit 2 Task 2"
+author: "Luis Barranxa"
 format:
   html:
     self-contained: true
@@ -25,4 +25,109 @@ execute:
     
 ---
 
-### Paste in a template
+```{python}
+import polars as pl
+import requests #new for reading in JSON
+import io       #new for reading in JSON
+import numpy as np
+from lets_plot import *
+
+LetsPlot.setup_html(isolated_frame=True)
+
+```
+
+
+```{python}
+
+df = pl.read_excel(
+    "/Users/luis/Downloads/7th Sem/8th Sem/9th Semester/ds250/flights_missing.xlsx"
+)
+```
+
+
+## QUESTION 1
+
+__Calculate the sample size (i.e. number of rows in the dataset) for each airport in each year__. What do you notice?
+
+Some airports have fewer than 12 records in some years. For example, ATL has only 9 records in 2010, 2013, and 2008, while other airports have 12. ATL also has 23 records in a year shown as null. 
+
+_AI use reflection_
+**Link** to the original chat:
+
+https://chatgpt.com/share/6acd5423-f260-83e8-af11-d4915bc53a2d
+
+
+**The Process** How exactly did you use the tool?
+
+I asked AI why my code was not working and then correctd '' for ""
+
+**The Impact**  How did using AI impact your learning?
+
+I used AI to help me know how to sort by sample size. I was having some problems with it, I was using '' to define sample size and then tried using "" to mention sample size.
+It helped me to learn why i could not mix '' and ""
+
+```{python}
+# Include and execute your code here
+sample_sizes = (df.group_by(["airport_code", "year"]).len(name = "sample size")).sort("sample size")
+
+print(sample_sizes)
+```
+
+## QUESTION 2
+
+__Which airport has the worst delays?__ Describe the metric you chose, and why you chose it to determine the “worst” airport. Your answer should include a summary table that lists (for each airport) the total number of flights, total number of delayed flights, proportion of delayed flights, and average delay time in hours. 
+
+
+SFO is the worse airport based on proportion of delayed flights. 26% of its flights are delayed. I chose it because it shows how often delays happen. I understand that there are some circumstances out of the control of the airport, but having a quarter of the flights with delays shows the airport has large deficiencies. 
+
+_AI use reflection_
+**Link** to the original chat:
+
+https://chatgpt.com/share/6acd5423-f260-83e8-af11-d4915bc53a2d
+
+**The Process** How exactly did you use the tool?
+
+I used to learn how to use the .over. I was trying to use group_by, but it was not working. AI helped me with that suggestion.
+
+
+**The Impact**  How did using AI impact your learning?
+
+It helped me to learn the function .over. I would have struggled for a long time finding out how to work with group_by without it.
+
+```{python}
+worse = df.group_by("airport_code").agg(
+pl.col("num_of_flights_total").sum(),
+pl.col("num_of_delays_total").sum(),
+(pl.col("num_of_delays_total").sum() / pl.col("num_of_flights_total").sum()).alias("proportion of delayed flights"),
+(pl.col("minutes_delayed_total").sum() / pl.col("num_of_delays_total").sum()/60).alias("average hours delayed per delayed flights")
+).sort("proportion of delayed flights", descending=True)
+
+print(worse)
+```
+
+
+
+## QUESTION 3
+
+__Create a barplot showing the proportion of all flights that are delayed at each airport. Describe what you learn from this graph.__  
+
+I learned that SFO has the highest proportion of delayed flights, followed by ORD and ATL, while SLC has the lowest. SAN and DEN have similar proportions. 
+
+
+_AI use reflection_
+**Link** to the original chat:
+https://chatgpt.com/share/6acd5423-f260-83e8-af11-d4915bc53a2d
+
+**The Process** 
+How exactly did you use the tool?
+
+I asked ai to get help because my plot was not working. I realized it was because i did not use stat = identity. 
+
+**The Impact**  How did using AI impact your learning?
+I learned how to use stat = identity, I have never used it before, and it helped me to make my graph work. Now I know another way to make a barplot.
+
+```{python}
+(ggplot(worse, aes(x="airport_code", y = "proportion of delayed flights")) + geom_bar(stat = "identity")
+)
+
+```

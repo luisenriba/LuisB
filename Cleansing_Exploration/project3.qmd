@@ -1,7 +1,7 @@
 ---
-title: "Client Report - [Insert Project Title]"
-subtitle: "Course DS 250"
-author: "[STUDENT NAME]"
+title: "Client Report - What's in a Name?"
+subtitle: "Unit 1 Task 2"
+author: "[Luis Barranca]"
 format:
   html:
     self-contained: true
@@ -25,4 +25,156 @@ execute:
     
 ---
 
-### Paste in a template
+```{python}
+import polars as pl
+import numpy as np
+from lets_plot import *
+
+LetsPlot.setup_html(isolated_frame=True)
+```
+
+```{python}
+# Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html
+
+# Include and execute your code here
+df = pl.read_csv(
+    "/Users/luis/Downloads/7th Sem/8th Sem/9th Semester/ds250/names_year_csv.csv"
+)
+```
+
+## QUESTION 1
+
+<!-- Make sure at least one of your charts includes reference marks!! -->
+
+__How does your name at your birth year compare to its use historically? Your must provide a chart. The years labels on your charts should not include a comma.__ 
+
+Luis became most popular around 2005. Since I was born in 2002, I got the name during a time when many other babies were also being named Luis. After that peak, though, its popularity dropped a lot.
+
+_AI use reflection_
+
+**Link** to the original chat: https://chatgpt.com/share/6abdc374-51fc-83e8-93c4-be837c091b95
+
+**The Process** How exactly did you use the tool?
+
+I was having problems to figure out how to create a  line that helped me do a comparison on my name use. It gave me some suggestions, too complicated at first, but after a while it gave me the amazing idea of just putting a vertical red line.
+
+I also had to use AI to learn how to stop the years from showing the commas. 
+
+Finally, I also had problems with geom_text, AI helped me to know where to locate it and where my errors with () are
+
+**The Impact** 
+
+ How did using AI impact your learning?
+I am new to this, and receiving suggestions when I do not have a great knowledge about the topic is great. I would have been stuck otherwise.
+
+```{python}
+# Q1
+##
+##luis = (
+##df.filter((pl.col("name")== "Luis") & (pl.col("year") == 2002)))
+
+
+luis1 = (
+    df.filter(pl.col("name") == "Luis")
+    .select("year", "Total")
+    .sort("year"))
+
+
+
+(
+ggplot(luis1, aes(x= "year", y = "Total")) + geom_line()  + geom_vline(xintercept = 2002, color = "red") +  geom_text(
+    x=2002, y=25000, label="I was born in 2002" )
+    + labs (
+  title = "Historical use of the name Luis" , x= "Year", y="Total number of babies named Luis"
+) 
++ scale_x_continuous(
+    breaks=[1920, 1940, 1960, 1980, 2000, 2020],
+    labels=["1920", "1940", "1960", "1980", "2000", "2020"]
+)
+
+)
+```
+
+
+## QUESTION 2
+
+__Think of a unique name from a famous movie. Plot the usage of that name and see how changes line up with the movie release. Does it look like the movie had an effect on usage?__  
+
+The release of the movie Titanic does seem to have an effect on the number of babies named Jack. However, it is important to note that the name was already becoming popular a few years before the movie came out, but it increased much more after 1997. Our findings suggest that Titanic may have helped make the name Jack more popular.
+
+
+_AI use reflection_
+
+**Link** to the original chat: 
+
+ https://chatgpt.com/share/6abdc374-51fc-83e8-93c4-be837c091b95
+
+**The Process** How exactly did you use the tool?
+
+For this question I used AI to solve some syntax problems where I located some parenthesis at the wrong place and I could not find where.
+
+**The Impact** 
+
+ How did using AI impact your learning?
+AI helped me to know how to better organize my query to make it easier to locate misplaced parenthesis.
+
+```{python}
+# Q2
+
+jack = (df.filter(pl.col("name") == "Jack").select("year", "Total").sort("year"))
+(
+ggplot(jack, aes(x= "year", y = "Total")) + geom_line() + geom_vline(xintercept = 1997, color = "red") + geom_text(x = 1997, y = 12000, label = "Year where Titanic was released") + labs (
+  title = "Historical use of the name Jack" , x= "Year", y="Total number of babies named Jack"
+) 
+
++ scale_x_continuous(
+    breaks=[1920, 1940, 1960, 1980, 2000, 2020],
+    labels=["1920", "1940", "1960", "1980", "2000", "2020"]
+)
+
+)
+```
+
+## QUESTION 3
+
+__Mary, Martha, Peter, and Paul are all Christian names. From 1920 - 2000, compare the name usage of each of the four names in a single chart. What trends do you notice?__  
+
+Mary was the most popular name through the 1950s. Paul and Peter became more popular between 1940s and 1960s before declining. Martha was way less common than Mary, and it also started declining after the 1950s. The 4 names became less popular by the 2000.
+
+_AI use reflection_
+
+**Link** to the original chat:
+
+ https://chatgpt.com/share/6abdc374-51fc-83e8-93c4-be837c091b95
+
+**The Process** How exactly did you use the tool?
+
+I used AI to troubleshoot the problems I had while doing this query. For example, it helped me to know I have to use .is_in, is_between and to put the column name in sort. B
+Without it, it would have taken me a long time to find those mistakes
+
+**The Impact**  
+
+How did using AI impact your learning?
+It helped me to use my time more efficiently. If I did not have AI, this question would have taken me hours more. Now I have time to focus more time in other assignments. 
+
+```{python}
+# Q3
+
+namess = (
+    df
+    .filter
+      (pl.col ("name").is_in(["Mary" , "Martha" , "Peter" , "Paul"]) & pl.col ("year").is_between(1920, 2000))
+      .select ("name", "year", "Total").sort("name","year"))
+
+(
+ggplot(namess, aes(x = "year", y = "Total", color = "name")) + geom_line()  + labs (
+  title = "Historical use of the names Mary, Martha, Peter, and Paul" , x= "Year", y="Total number of babies")
+
++ scale_x_continuous(
+    breaks=[1920, 1940, 1960, 1980, 2000, 2020],
+    labels=["1920", "1940", "1960", "1980", "2000", "2020"]
+))
+
+
+```
+<!-- Make sure at least one of your charts includes reference marks!! -->

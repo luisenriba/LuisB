@@ -1,7 +1,7 @@
 ---
-title: "Client Report - [Insert Project Title]"
-subtitle: "Course DS 250"
-author: "[STUDENT NAME]"
+title: "Client Report - Missing values"
+subtitle: "Unit 2 Task 3"
+author: "[Luis Barranca]"
 format:
   html:
     self-contained: true
@@ -25,4 +25,192 @@ execute:
     
 ---
 
-### Paste in a template
+```{python}
+import polars as pl
+import requests #new for reading in JSON
+import io       #new for reading in JSON
+import numpy as np
+from lets_plot import *
+
+LetsPlot.setup_html(isolated_frame=True)
+```
+
+
+```{python}
+url = "https://raw.githubusercontent.com/byuidatascience/data4missing/master/data-raw/flights_missing/flights_missing.json"
+response = requests.get(url)
+df = pl.read_json(io.BytesIO(response.content))
+```
+
+## QUESTION 1
+
+1. __Convert values to missing__ Start with a fresh copy of the flights dataset by reading it in from the link provided above (as opposed to starting with the dataset you ended with in the last assignment). Identify data values that are problematic, non-sense or impossible and change them to be missing. In your report include one record example (one row) from your clean data, in the raw JSON format. Your example should display at least one missing value so that we can verify it was done correctly. (Note: JSON will convert NaN's to null). Describe your process for finding values that needed to be changed, and how you changed them.
+
+To find values that needed to be changed I downloaded the data and through making an Excel table I was able to sort the values and find the ones that should be changed to null values
+
+https://chatgpt.com/share/6ad54b2a-57ac-83e8-8ff0-3390ee7453b1
+
+I used AI to learn how to replace specific columns in columns where we only have Int64 values. 
+It also showed me how to kee the values when they should not be changed. 
+It helped me to learn new methods that the book doe snot teach.
+
+
+
+```{python}
+
+import json
+
+df_clean = df.with_columns(pl.when(pl.col(pl.Int64)<0).then(None).otherwise(pl.col(pl.Int64)).name.keep()
+)
+
+df_clean = df_clean.with_columns(pl.col("^.*num_of.*$").cast(pl.Float64, strict=False))
+
+
+df_clean_show = df_clean.filter(pl.any_horizontal(pl.all().is_null()))
+
+print(df_clean_show.head(1).write_json())
+
+```
+
+
+
+## QUESTION 2
+
+2. __Filling in missing data__ For all the "minutes_delayed" columns, fill in any missing values with the median of that column. For the "num_of" columns, fill in missing values with that column's mean.
+
+
+
+https://chatgpt.com/share/6ad54b2a-57ac-83e8-8ff0-3390ee7453b1
+
+I used AI to learn how to select columns with a piece of their name. I also learned how to handle columns that are strings.
+I only know how to do that kind of work in SQL, not in here. By using AI, I am able to learn it without spending hours looking up how to do it.
+
+```{python}
+df_clean_col = df_clean.with_columns(pl.col("^.*minutes_delayed.*$").fill_null(pl.col("^.*minutes_delayed.*$").median()))
+
+df_clean_col = df_clean_col.with_columns(pl.col("^.*num_of.*$").fill_null( pl.col("^.*num_of.*$").mean() ))
+```
+
+
+## QUESTION 3
+ 
+3. __Display a histogram for num_of_delays_carrier and for minutes_delayed_nas (2 separate histograms in total). Comment on the shape of each one. Also report the mean of each of these columns now that missing values have been filled in.__
+
+Both distributions are right-skewed. minutes_delayed_nas has a more pronounced right tail, which tells us that most of the data we have informs of low delays while a few has very big delays. num_of_delays_carrier is also right-skewed, but less strongly. It has one specific bin with a value above 100, showing that many of the observations are around that number.
+
+https://chatgpt.com/share/6ad54b2a-57ac-83e8-8ff0-3390ee7453b1
+
+I used AI to improve my grammar on the analysis and to improve how my histograms look by changinng the number of bins.
+
+```{python}
+print(df_clean_col.select(pl.col("num_of_delays_carrier").mean().alias("mean of delays by carrier"),pl.col("minutes_delayed_nas").mean().alias("mean of minutes delayed nas")))
+
+
+```
+
+
+```{python}
+delays_carr = ggplot(df_clean_col,aes(x="num_of_delays_carrier")) + geom_histogram(bins = 30) +labs (title = "Number of Delays by Carrier")
+
+
+delays_carr
+
+```
+
+```{python}
+delays_carr2 = ggplot(df_clean_col,aes(x="minutes_delayed_nas")) + geom_histogram(bins = 30) +labs (title = "Minutes Delayed NAS")
+
+
+delays_carr2
+```
+
+
+STRETCH SECTION 
+
+
+```{python}
+delay_columns = [
+    "num_of_delays_carrier",
+    "num_of_delays_security",
+    "num_of_delays_late_aircraft"
+]
+
+total_flights = df_clean_col.select(
+    pl.col("num_of_flights_total").sum()
+).item()
+
+delays = (
+    df_clean_col
+    .select(pl.col(delay_columns).sum())
+    .unpivot(
+        on=delay_columns,
+        variable_name="reason",
+        value_name="total_delays"
+    )
+    .with_columns(
+        (pl.col("total_delays") / total_flights)
+        .alias("proportion delayed"),
+
+        pl.col("reason")
+        .str.replace("num_of_delays_", "")
+        .alias("reason")
+    )
+    .sort("proportion delayed", descending=True)
+)
+
+print(delays)
+
+```
+
+
+```{python}
+ggplot(delays, aes(x="reason", y="proportion delayed")) + geom_bar(stat = "identity") + labs (title = "Proportion of Flights Delayed by Reason", x = "Reason", y = "Proportion of Total Flights")
+```
+
+Between the three reasons for delays we analyzed, late-arriving aircrafts accounts for the largest proportion of total flights, followed by carrier delays. Security delays only account for a very small proportion. 
+```{python}
+delay_columns = [
+    "num_of_delays_carrier",
+    "num_of_delays_security",
+    "num_of_delays_late_aircraft"
+]
+
+airport_delays = (
+    df_clean_col
+    .group_by("airport_code")
+    .agg(
+        pl.col("num_of_flights_total").sum().alias("total_flights"),
+        pl.col(delay_columns).sum()
+    )
+    .unpivot(
+        index=["airport_code", "total_flights"],
+        on=delay_columns,
+        variable_name="reason",
+        value_name="total_delays"
+    )
+    .with_columns(
+        (pl.col("total_delays") / pl.col("total_flights"))
+        .alias("proportion_delayed"),
+
+        pl.col("reason")
+        .str.replace("num_of_delays_", "")
+        .alias("reason")
+    )
+    .sort(
+        ["airport_code", "proportion_delayed"],
+        descending=[False, True]
+    )
+)
+
+print(airport_delays)
+
+```
+
+```{python}
+ggplot(airport_delays, aes(x="airport_code", y="proportion_delayed", fill="reason")) + geom_bar(stat="identity", position="dodge") + labs(title="Proportion of Flights Delayed by Reason", x="Airport", y="Proportion of Total Flights", fill="Reason")
+
+```
+
+In each of the seven airports, late aircraft had the highest proportion of delayed flights . San Diego had the highest proportion of late aircraft at 7.695%, followed by Washington Dulles at 7.61%.
+Carrier delays were the highest at San Diego, affecting 6.225 of its flights. Security delays are very uncommon with Salt Lake City airport having the highest proportion with only 0.06%
+

@@ -1,7 +1,7 @@
 ---
-title: "Client Report - [Insert Project Title]"
-subtitle: "Course DS 250"
-author: "[STUDENT NAME]"
+title: "Client Report - Joins"
+subtitle: "Unit 3 Task 3"
+author: "[Luis Barranca]"
 format:
   html:
     self-contained: true
@@ -25,4 +25,99 @@ execute:
     
 ---
 
-### Paste in a template
+```{python}
+import polars as pl
+import numpy as np
+import sqlite3
+from lets_plot import *
+
+LetsPlot.setup_html(isolated_frame=True)
+```
+
+
+```{python}
+# Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html
+
+# Include and execute your code here
+sqlite_file = "/Users/luis/Downloads/7th Sem/8th Sem/9th Semester/ds250/lahmansbaseballdb.sqlite"# this file must be in the same location as your .qmd or .py file
+con = sqlite3.connect(sqlite_file)
+```
+
+
+## QUESTION 1
+
+__Write an SQL query that pulls in the the salaries table and the collegeplaying table (and any other tables you might need) and store them in polars dataframes. In Python Polars, combine the dataframes to create a list of baseball players who attended BYU-Idaho. The new table should contain five columns: playerID, schoolID, salary, yearID and teamID associated with each salary.__
+
+After creating the table we can see that the player with the highest pay that went to college is the player with the ID "lindsma01" with a pay of 3.4e6m in 2014. The same player has the second highest pay, but in 2012 and under a different team. Most of the data we have is from the same player. BYUI is not a college focused on sports, that must be the reason there are not many players.
+
+I used AI to fix small errors my code had with parenthesis. 
+
+https://chatgpt.com/share/6ae6c38a-40a0-83e8-a655-7e17678a1c0a
+
+```{python}
+byui_player = pl.read_database("""
+    SELECT DISTINCT playerID, schoolID
+    FROM CollegePlaying
+    WHERE schoolID = 'idbyuid'
+""", con)
+
+salaries = pl.read_database("""
+    SELECT playerID, yearID, teamID, salary
+    FROM Salaries
+""", con)
+
+byui_sal = (
+    byui_player
+    .join(salaries, on="playerID", how="inner")
+    .select(["playerID", "schoolID", "salary", "yearID", "teamID"])
+    .sort("salary", descending = True )
+)
+
+byui_sal
+```
+
+
+## QUESTION 2
+
+1. Pick any two baseball teams and compare them using a metric of your choice (average salary, home runs, number of wins, etc). Be creative! Write an SQL query to read in the table(s) you need, then use polars to manipulate the data. Finally, make a graph using Lets-Plot to visualize the comparison. What do you learn?
+
+We compared the average salary from 2010 to 2016 for Houston and Philadelphia, and found that while Philadelphia originally had higher salaries, but since 2013 they started decreasing while Houston salaries started going up. Right before 2016 they were at the same level, and in 2016 Houston salaries were higher.
+
+https://chatgpt.com/share/6ae6c38a-40a0-83e8-a655-7e17678a1c0a
+
+I used AI to remind me how to do averages in pollars. I was also having problems because I was not groupong by both yearID and teamID, which was causing problems. 
+
+```{python}
+
+
+salariesphi = pl.read_database("""
+    SELECT playerID, yearID, teamID, salary
+    FROM Salaries
+    WHERE yearID BETWEEN 2010 AND 2020 AND teamID LIKE "PHI"
+""", con)
+
+
+salarieshou = pl.read_database("""
+    SELECT playerID, yearID, teamID, salary
+    FROM Salaries
+    WHERE yearID BETWEEN 2010 AND 2020 AND teamID LIKE "HOU"
+
+""", con)
+
+
+
+ave_sal_phi = (
+    salariesphi
+    .group_by("yearID", "teamID").agg(pl.col("salary").mean().alias("Average Salary")).sort("yearID", "teamID"))
+
+ave_sal_hou = (
+    salarieshou
+    .group_by("yearID", "teamID").agg(pl.col("salary").mean().alias("Average Salary")).sort("yearID", "teamID"))
+
+both_teams = pl.concat([ave_sal_hou, ave_sal_phi])
+
+ggplot(both_teams, aes(x="yearID", y = "Average Salary", color = "teamID")) + geom_line(size = 1.5)+ geom_point(size = 3)
+
+```
+
+

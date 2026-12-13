@@ -1,7 +1,7 @@
 ---
-title: "Client Report - [Insert Project Title]"
-subtitle: "Course DS 250"
-author: "[STUDENT NAME]"
+title: "Client Report - Flights: Creating New Columns"
+subtitle: "Unit 2 Task 1"
+author: "[Luis Barranca]"
 format:
   html:
     self-contained: true
@@ -25,4 +25,165 @@ execute:
     
 ---
 
-### Paste in a template
+```{python}
+import polars as pl
+import requests #new for reading in JSON
+import io       #new for reading in JSON
+import numpy as np
+from lets_plot import *
+
+LetsPlot.setup_html(isolated_frame=True)
+```
+
+
+
+```{python}
+# Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html
+
+# Include and execute your code here
+url = "https://raw.githubusercontent.com/byuidatascience/data4missing/master/data-raw/flights_missing/flights_missing.json"
+response = requests.get(url)
+df = pl.read_json(io.BytesIO(response.content))
+
+
+```
+
+## QUESTION 1
+
+1. __Create a new 'season' column.__ Define 'season' as:
+    1. Winter for January, Febuary (note the mispelling), March
+    1. Spring for April, May, June
+    1. Summer for  July, August, September
+    1. Fall for October, November, December
+    1. All other rows can be assigned a value of 'Unknown' 
+
+_No discussion needed for this question_
+
+_AI use reflection_
+
+**Link** to the original chat:
+
+https://chatgpt.com/share/6ac70c86-ef1c-83e8-8707-8f6502b597d8
+
+**The Process** How exactly did you use the tool?
+
+I had some problems loading the data and fixing some details with parenthesis. I also was not using pl.when, which was creating problems. 
+**The Impact**  How did using AI impact your learning?
+
+It helped me to learn how to apply specific topics in the book to the work I am doing. It is also helping to learn how to work with parenthesis more effectively.
+
+
+```{python}
+month = df.with_columns(
+pl.when(pl.col("month").is_in(["January", "February", "Febuary", "March"]))
+.then(pl.lit("Winter"))
+.when(pl.col("month").is_in(["April", "May", "June"]))
+.then(pl.lit("Spring"))
+.when(pl.col("month").is_in(["July", "August", "September"]))
+.then(pl.lit("Summer"))
+.when(pl.col("month").is_in(["October", "November", "December"]))
+.then(pl.lit("Fall"))
+.otherwise(pl.lit("Unknown"))
+.alias("season")
+)
+
+month.select("month", "season").head(5)
+
+```
+
+## QUESTION 2
+
+1. __Divide all the columns by 1000 whose name starts with num_of.__ Be sure to first filter out rows that contain problematic values for the columns like -999 or 1500+.
+
+_No discussion needed for this question_
+
+_AI use reflection_
+
+**Link** to the original chat:
+
+https://chatgpt.com/share/6ac70c86-ef1c-83e8-8707-8f6502b597d8
+
+**The Process** How exactly did you use the tool?
+
+I was so confused on this question. I had no idea how to first make all values numbers and how to take out more than a single value at once. With AI I was able to see examples and ask. The book is tedious, AI is more digestible.
+
+**The Impact**  How did using AI impact your learning?
+
+It helped me to use time more effectively by letting me know why I was not getting any columns on my result, it is because every column has values over 1500. It also helped me learn how to make all values number format.
+
+```{python}
+
+num_cols = pl.selectors.starts_with("num_of_")
+
+
+dfe = (month.with_columns(num_cols.cast(pl.Float64, strict = False)) .filter(pl.all_horizontal(num_cols >= 0))
+.with_columns(num_cols / 1000))
+dfe.select(num_cols).head(5)
+
+
+```
+
+## QUESTION 3
+
+1. According to the BTS website, the “Weather” category only accounts for severe weather delays. Mild weather delays are not counted in the “Weather” category, but are actually included in both the “nas” and “late_aircraft” categories. __Using the columns you modified in the bullet above, your job is to create a new column that calculates the total number of flights (in 1,000's) delayed by weather (both severe and mild).__ Show your work by printing the first 5 rows of the dataset. Use these three rules for your calculations:  
+
+    a. 100% of delayed flights in the Weather category are due to weather  
+    a. 30% of all delayed flights in the "late_aircraft" category are due to weather  
+    a. From April through August, 40% of delayed flights in the NAS category are due to weather. The rest of the months, the proportion rises to 65%  
+
+_No discussion needed for this question_
+
+_AI use reflection_
+
+**Link** to the original chat:
+
+https://chatgpt.com/share/6ac70c86-ef1c-83e8-8707-8f6502b597d8
+
+**The Process** How exactly did you use the tool?
+
+I had problems with the previous task, so I asked AI to guide me on how to do this task as if I was doing it after task 1. 
+
+**The Impact**  How did using AI impact your learning?
+
+It helped me to have the guidance I needed to start this question after being lost because of getting an empty value at the last question. it also taight me why do we need this section month = df.with_columns(w_delayed.alias("num_of_delays_weather_total"))
+
+
+
+```{python}
+w_delayed = pl.col("num_of_delays_weather")+ 0.30 * pl.col("num_of_delays_late_aircraft") + pl.when(pl.col("month").is_in(["April", "May", "June", "July","August"])).then(0.40 * pl.col("num_of_delays_nas")).otherwise(0.65* pl.col("num_of_delays_nas"))
+
+month = dfe.with_columns(w_delayed.alias("num_of_delays_weather_total"))
+
+month.select("month", "num_of_delays_weather", "num_of_delays_late_aircraft", "num_of_delays_nas","num_of_delays_weather_total").head(5)
+
+```
+
+
+## QUESTION 4
+
+1. __Using the new weather variable calculated above, create a boxplot showing the distribution of flights delayed by weather for each season. Describe what you learn from this graph.__    
+
+Winter is the season of the year with the most number of delayed flights, Fall is the one with the least. Spring and summer have approximatelly the same ammount.
+
+_AI use reflection_
+
+**Link** to the original chat:
+
+https://chatgpt.com/share/6ac70c86-ef1c-83e8-8707-8f6502b597d8
+
+**The Process** How exactly did you use the tool?
+
+I used it to learn how to do boxplots and to download/import the extra libraries I need. 
+
+**The Impact**  How did using AI impact your learning?
+
+It helped me to learn how to do a boxplot. I could not find how to do it in the book, and it would have taken me much longer to know which libraries I need and how to apply them to my data. It also helped me to turn my columns into pandas, as my data was not working with the new libraries.
+
+```{python}
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.boxplot(data = month.to_pandas(),
+x="season", y = "num_of_delays_weather_total")
+
+```

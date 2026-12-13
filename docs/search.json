@@ -33,9 +33,9 @@
   {
     "objectID": "resume.html",
     "href": "resume.html",
-    "title": "Isaac Newtons’s CV",
+    "title": "Luis Barranca",
     "section": "",
-    "text": "Physicist, Mathematician, Cambridge professor.\n\nisaac@applesdofall.org | My wikipedia page\n\n\n\nStanding on the shoulders of giants\n\n\nLaws of motion, gravitation, minting coins, disliking Robert Hooke\n\n\n\nCooling, power series, optics, alchemy, planetary motions, apples.\n\n\n\n\n1654-1660 The King’s School, Grantham.\nJune 1661 - now Trinity College, Cambridge\n\nSizar\n\n1667 - death Trinity College, Cambridge\n\nFellow\n\n\n\n\n2012 President, Royal Society, London, UK\nAssociate, French Academy of Science, Paris, France\n\n\n\n\n\n\n1669 Newton Sir I, De analysi per æquationes numero terminorum infinitas.\n1669 Lectiones opticæ.\netc. etc. etc.\n\n\n\n2012 Infinitesimal calculus for solutions to physics problems, SMBC patent 001\n\n\n\n\n1600 Royal Mint, London\n\nWarden\nMinted coins\n\n1600 Lucasian professor of Mathematics, Cambridge University"
+    "text": "luisbarrancatrejo@gmail.com · (208) 419-6054"
   },
   {
     "objectID": "resume.html#currently",
@@ -47,9 +47,9 @@
   {
     "objectID": "resume.html#education",
     "href": "resume.html#education",
-    "title": "Isaac Newtons’s CV",
-    "section": "",
-    "text": "1654-1660 The King’s School, Grantham.\nJune 1661 - now Trinity College, Cambridge\n\nSizar\n\n1667 - death Trinity College, Cambridge\n\nFellow"
+    "title": "Luis Barranca",
+    "section": "Education",
+    "text": "Education\nBrigham Young University–Idaho, Rexburg, Idaho\nBachelor of Science in Economics · Expected December 2027\n\nGPA of 3.9/4.0\nMinor in Data Science and certificate in Statistics\nBYU–Idaho Academic Grant, 2023–2027\nEconomics Society member"
   },
   {
     "objectID": "resume.html#awards",
@@ -75,9 +75,9 @@
   {
     "objectID": "Machine_Learning/project3.html",
     "href": "Machine_Learning/project3.html",
-    "title": "Client Report - [Insert Project Title]",
+    "title": "Client Report - Show me!",
     "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "text": "Show the code\nimport polars as pl\nimport numpy as np\nfrom lets_plot import *\nfrom sklearn.model_selection import train_test_split\nfrom sklearn import metrics\n# add the additional libraries you need to import for ML here\n\nLetsPlot.setup_html(isolated_frame=True)\nShow the code\nimport polars as pl\n\nurl = \"https://raw.githubusercontent.com/byuidatascience/data4dwellings/master/data-raw/dwellings_ml/dwellings_ml.csv\"\n\ndf = pl.read_csv(url)",
     "crumbs": [
       "Machine Learning",
       "Project 3"
@@ -86,9 +86,9 @@
   {
     "objectID": "Machine_Learning/project1.html",
     "href": "Machine_Learning/project1.html",
-    "title": "Client Report - [Insert Project Title]",
+    "title": "Client Report - Can You Predict That?",
     "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "text": "Show the code\nimport polars as pl\nimport numpy as np\nfrom lets_plot import *\nfrom sklearn.model_selection import train_test_split\nfrom sklearn import metrics\n# add the additional libraries you need to import for ML here\n\nLetsPlot.setup_html(isolated_frame=True)\nShow the code\n# import your data here using polars and the URL\nimport polars as pl\n\nurl = \"https://raw.githubusercontent.com/byuidatascience/data4dwellings/master/data-raw/dwellings_ml/dwellings_ml.csv\"\n\ndf = pl.read_csv(url)",
     "crumbs": [
       "Machine Learning",
       "Project 1"
@@ -117,9 +117,9 @@
   {
     "objectID": "Full_Stack/project1.html",
     "href": "Full_Stack/project1.html",
-    "title": "Client Report - [Insert Project Title]",
+    "title": "Client Report - Baseball Database",
     "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "text": "Show the code\nimport polars as pl\nimport numpy as np\nimport sqlite3\nfrom lets_plot import *\n\nLetsPlot.setup_html(isolated_frame=True)\nShow the code\n# Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html\n\n# Include and execute your code here\n\nsqlite_file = \"/Users/luis/Downloads/7th Sem/8th Sem/9th Semester/ds250/lahmansbaseballdb.sqlite\"\n\n# this file must be in the same location as your .qmd or .py file\ncon = sqlite3.connect(sqlite_file)\nShow the code\n# Include and execute your code here\n\n# The code below uses some basic SQL code to read in the entire 'batting' table in the database and store it in a polars dataframe called 'results'. You must write polars code to manipulate the results dataframe to address the task.\n\nq = \"\"\"\n    SELECT *\n    FROM batting\n    \"\"\"\nresults = pl.read_database(q, con, infer_schema_length=None) \n# What does infer_schema_length = None do?\nresults\n\n\n\nshape: (107_429, 25)\n\n\n\nID\nplayerID\nyearID\nstint\nteamID\nteam_ID\nlgID\nG\nG_batting\nAB\nR\nH\n2B\n3B\nHR\nRBI\nSB\nCS\nBB\nSO\nIBB\nHBP\nSH\nSF\nGIDP\n\n\ni64\nstr\ni64\ni64\nstr\ni64\nstr\ni64\nnull\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\n\n\n\n\n1\n\"abercda01\"\n1871\n1\n\"TRO\"\n8\n\"NA\"\n1\nnull\n4\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\nnull\nnull\nnull\nnull\n0\n\n\n2\n\"addybo01\"\n1871\n1\n\"RC1\"\n7\n\"NA\"\n25\nnull\n118\n30\n32\n6\n0\n0\n13\n8\n1\n4\n0\nnull\nnull\nnull\nnull\n0\n\n\n3\n\"allisar01\"\n1871\n1\n\"CL1\"\n3\n\"NA\"\n29\nnull\n137\n28\n40\n4\n5\n0\n19\n3\n1\n2\n5\nnull\nnull\nnull\nnull\n1\n\n\n4\n\"allisdo01\"\n1871\n1\n\"WS3\"\n9\n\"NA\"\n27\nnull\n133\n28\n44\n10\n2\n2\n27\n1\n1\n0\n2\nnull\nnull\nnull\nnull\n0\n\n\n5\n\"ansonca01\"\n1871\n1\n\"RC1\"\n7\n\"NA\"\n25\nnull\n120\n29\n39\n11\n3\n0\n16\n6\n2\n2\n1\nnull\nnull\nnull\nnull\n0\n\n\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n\n\n107425\n\"zimmejo02\"\n2019\n1\n\"DET\"\n2905\n\"AL\"\n23\nnull\n2\n0\n0\n0\n0\n0\n0\n0\n0\n0\n2\n0\n0\n0\n0\n0\n\n\n107426\n\"zimmeky01\"\n2019\n1\n\"KCA\"\n2907\n\"AL\"\n15\nnull\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n\n\n107427\n\"zimmery01\"\n2019\n1\n\"WAS\"\n2925\n\"NL\"\n52\nnull\n171\n20\n44\n9\n0\n6\n27\n0\n0\n17\n39\n0\n0\n0\n2\n4\n\n\n107428\n\"zobribe01\"\n2019\n1\n\"CHN\"\n2901\n\"NL\"\n47\nnull\n150\n24\n39\n5\n0\n1\n17\n0\n0\n23\n24\n0\n1\n0\n2\n6\n\n\n107429\n\"zuninmi01\"\n2019\n1\n\"TBA\"\n2922\n\"AL\"\n90\nnull\n266\n30\n44\n10\n1\n9\n32\n0\n0\n20\n98\n0\n3\n0\n0\n4",
     "crumbs": [
       "Full Stack",
       "Project 1"
@@ -161,9 +161,9 @@
   {
     "objectID": "Cleansing_Projects/project3.html",
     "href": "Cleansing_Projects/project3.html",
-    "title": "Client Report - [Insert Project Title]",
+    "title": "Client Report - Flights: Column Aggregation",
     "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "text": "Show the code\nimport polars as pl\nimport requests #new for reading in JSON\nimport io       #new for reading in JSON\nimport numpy as np\nfrom lets_plot import *\n\nLetsPlot.setup_html(isolated_frame=True)\nShow the code\ndf = pl.read_excel(\n    \"/Users/luis/Downloads/7th Sem/8th Sem/9th Semester/ds250/flights_missing.xlsx\"\n)",
     "crumbs": [
       "Data Cleansing",
       "Project 3"
@@ -172,9 +172,9 @@
   {
     "objectID": "Cleansing_Projects/project1.html",
     "href": "Cleansing_Projects/project1.html",
-    "title": "Client Report - [Insert Project Title]",
+    "title": "Client Report - Flights: Creating New Columns",
     "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "text": "Show the code\nimport polars as pl\nimport requests #new for reading in JSON\nimport io       #new for reading in JSON\nimport numpy as np\nfrom lets_plot import *\n\nLetsPlot.setup_html(isolated_frame=True)\nShow the code\n# Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html\n\n# Include and execute your code here\nurl = \"https://raw.githubusercontent.com/byuidatascience/data4missing/master/data-raw/flights_missing/flights_missing.json\"\nresponse = requests.get(url)\ndf = pl.read_json(io.BytesIO(response.content))",
     "crumbs": [
       "Data Cleansing",
       "Project 1"
@@ -183,9 +183,9 @@
   {
     "objectID": "Cleansing_Exploration/project2.html",
     "href": "Cleansing_Exploration/project2.html",
-    "title": "Client Report - [Insert Project Title]",
+    "title": "Client Report - Famous Names",
     "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "text": "Show the code\nimport polars as pl\nimport numpy as np\nfrom lets_plot import *\n\nLetsPlot.setup_html(isolated_frame=True)\nShow the code\ndf = pl.read_csv(\n    \"/Users/luis/Downloads/7th Sem/8th Sem/9th Semester/ds250/names_year_csv.csv\"\n)",
     "crumbs": [
       "Data Exploration",
       "Project 2"
@@ -214,9 +214,9 @@
   {
     "objectID": "Cleansing_Exploration/project1.html",
     "href": "Cleansing_Exploration/project1.html",
-    "title": "Client Report - [Insert Project Title]",
+    "title": "Client Report - Exploring Names",
     "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "text": "Show the code\nimport polars as pl\nimport numpy as np\nfrom lets_plot import *\n\nLetsPlot.setup_html(isolated_frame=True)",
     "crumbs": [
       "Data Exploration",
       "Project 1"
@@ -225,9 +225,9 @@
   {
     "objectID": "Cleansing_Exploration/project3.html",
     "href": "Cleansing_Exploration/project3.html",
-    "title": "Client Report - [Insert Project Title]",
+    "title": "Client Report - What’s in a Name?",
     "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "text": "Show the code\nimport polars as pl\nimport numpy as np\nfrom lets_plot import *\n\nLetsPlot.setup_html(isolated_frame=True)\nShow the code\n# Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html\n\n# Include and execute your code here\ndf = pl.read_csv(\n    \"/Users/luis/Downloads/7th Sem/8th Sem/9th Semester/ds250/names_year_csv.csv\"\n)",
     "crumbs": [
       "Data Exploration",
       "Project 3"
@@ -236,9 +236,9 @@
   {
     "objectID": "Cleansing_Projects/project2.html",
     "href": "Cleansing_Projects/project2.html",
-    "title": "Client Report - [Insert Project Title]",
+    "title": "Client Report - Missing values",
     "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "text": "Show the code\nimport polars as pl\nimport requests #new for reading in JSON\nimport io       #new for reading in JSON\nimport numpy as np\nfrom lets_plot import *\n\nLetsPlot.setup_html(isolated_frame=True)\nShow the code\nurl = \"https://raw.githubusercontent.com/byuidatascience/data4missing/master/data-raw/flights_missing/flights_missing.json\"\nresponse = requests.get(url)\ndf = pl.read_json(io.BytesIO(response.content))",
     "crumbs": [
       "Data Cleansing",
       "Project 2"
@@ -289,9 +289,9 @@
   {
     "objectID": "Full_Stack/project2.html",
     "href": "Full_Stack/project2.html",
-    "title": "Client Report - [Insert Project Title]",
+    "title": "Client Report - Joins",
     "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "text": "Show the code\nimport polars as pl\nimport numpy as np\nimport sqlite3\nfrom lets_plot import *\n\nLetsPlot.setup_html(isolated_frame=True)\nShow the code\n# Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html\n\n# Include and execute your code here\nsqlite_file = \"/Users/luis/Downloads/7th Sem/8th Sem/9th Semester/ds250/lahmansbaseballdb.sqlite\"# this file must be in the same location as your .qmd or .py file\ncon = sqlite3.connect(sqlite_file)",
     "crumbs": [
       "Full Stack",
       "Project 2"
@@ -314,9 +314,9 @@
   {
     "objectID": "Machine_Learning/project2.html",
     "href": "Machine_Learning/project2.html",
-    "title": "Client Report - [Insert Project Title]",
+    "title": "Client Report -How good is it, really?",
     "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "text": "Show the code\nimport polars as pl\nimport numpy as np\nfrom lets_plot import *\nfrom sklearn.model_selection import train_test_split\nfrom sklearn import metrics\n# add the additional libraries you need to import for ML here\n\nLetsPlot.setup_html(isolated_frame=True)\nShow the code\n# import your data here using polars and the URL\nimport polars as pl\n\nurl = \"https://raw.githubusercontent.com/byuidatascience/data4dwellings/master/data-raw/dwellings_ml/dwellings_ml.csv\"\n\ndf = pl.read_csv(url)",
     "crumbs": [
       "Machine Learning",
       "Project 2"
@@ -345,9 +345,9 @@
   {
     "objectID": "Story_Telling/project1.html",
     "href": "Story_Telling/project1.html",
-    "title": "Client Report - [Insert Project Title]",
+    "title": "Client Report - Star Wars for Dummies",
     "section": "",
-    "text": "Paste in a template\n\n\n\n\n Back to top",
+    "text": "Show the code\nimport polars as pl \nimport numpy as np\nfrom lets_plot import *\nimport polars.selectors as cs\n# add the additional libraries you need to import for ML here\n\n\nLetsPlot.setup_html(isolated_frame=True)\n\ndata_url = \"https://byuidatascience.github.io/DS250-Course-Polars/Data/StarWars_with_emails.csv\"\nShow the code\n# Read in and tidy up the first row\na = pl.Series(pl.read_csv(data_url, skip_rows = 10, n_rows=1, has_header=False, encoding = 'utf8-lossy').row(0))\n# Note the non-aschii character in the column \"Do you consider yourself to be a fan of the Expanded Universe\". (column AF if you open it in Excel). \n\n# BTW: Detecting what it is and where can be difficult\n\n# Lossy means that invalid utf8 values are replaced with � characters. When using other encodings than utf8 or utf8-lossy, the input is first decoded in memory with python. Defaults to utf8...ignore_errors = True does not replace the non-utf8 character with a blank space like you would hope\n\na[2] = \"seen_any\" #simply overwrite the value at index 2\n\n# Rather than changing each column header manually,\n# here we use regex to apply changes more efficiently\na = (\n  a.str.replace(r\".+seen.+\", \"seen_\")\n   .str.replace(r\".+rank.+\", \"rank_\")\n   .str.replace(r\"(.+favorably.+)\", \"fav_\")\n   .fill_null(strategy = \"forward\")\n\n   .str.replace(\"\\uFFFD+\", \"\") #this gets rid of the question marks in a diamond characters \n   .str.strip_chars()\n   .str.to_lowercase()\n   .str.replace_all(\" \", \"_\")\n   .str.replace(r\"location(.+)\", \"location\")\n\n)\na[3] = \"star_wars_fan\"\na[30] = \"who_shot_first\"\na[31] = \"know_expanded_universe\"\na[32] = \"expanded_universe_fan\"\na[33] = \"star_trek_fan\"\nShow the code\nb = pl.Series(pl.read_csv(data_url, skip_rows = 11, n_rows=1, has_header=False, encoding = 'utf8-lossy').row(0))\n\nb = (\n  b.str.replace(r\"Star Wars: (Episode \\w+) .+\", \"${1}\")\n   .str.replace(\"Response\", \"\")\n   .str.replace_all(\" \", \"_\")\n   .fill_null(\"\")\n   .str.strip_chars()\n)\nShow the code\n#Now combine the two series, each of which contains part of the desired column header\nnew_names = (a + b).to_list()\n\n# Read in the data, skipping over the column header rows\n# and use 'new_names' as the column headers\ndf = pl.read_csv(data_url, skip_rows=12, has_header=False, new_columns = new_names )",
     "crumbs": [
       "Story Telling",
       "Project 1"
@@ -363,5 +363,400 @@
       "Story Telling",
       "Project 3"
     ]
+  },
+  {
+    "objectID": "Cleansing_Exploration/project1.html#question-1",
+    "href": "Cleansing_Exploration/project1.html#question-1",
+    "title": "Client Report - Exploring Names",
+    "section": "QUESTION 1",
+    "text": "QUESTION 1\nWhat was the earliest year that the name ‘Felisha’ was used?\nThe earliest year that the name Felisha was used was back in 1964, where 20 people used it.\nI used a query that showed me in descending order the years where the name Felisha was used.\nAI use reflection_\nLink to the original chat:\nhttps://chatgpt.com/share/6ab494f6-e0bc-83e8-b468-bb52c2922092\nThe Process How exactly did you use the tool?\nI sent ChatGPT a screenshot of my work and the instructions, and then I asked it if there is a better or more efficient way to follow the instructions without taking into consideration my code.\nIt then gave me an example of how to make a better code where I only showed the earliest year where the name Felisha was used. My code only shows all years where Felisha is used and I just observed what was the earliest year.\nThe Impact How did using AI impact your learning? It showed me how to further filter to get the specific answer I need.\n\n\nShow the code\nimport polars as pl\n\ndf = pl.read_csv(\"/Users/luis/Downloads/7th Sem/8th Sem/9th Semester/ds250/names_year_csv.csv\")\ndf.head()\n\ndf.filter(pl.col(\"name\")==\"Felisha\")\n\n\n\nshape: (43, 54)\n\n\n\nname\nyear\nAK\nAL\nAR\nAZ\nCA\nCO\nCT\nDC\nDE\nFL\nGA\nHI\nIA\nID\nIL\nIN\nKS\nKY\nLA\nMA\nMD\nME\nMI\nMN\nMO\nMS\nMT\nNC\nND\nNE\nNH\nNJ\nNM\nNV\nNY\nOH\nOK\nOR\nPA\nRI\nSC\nSD\nTN\nTX\nUT\nVA\nVT\nWA\nWI\nWV\nWY\nTotal\n\n\nstr\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\n\n\n\n\n\"Felisha\"\n1964\n0\n6\n0\n0\n0\n0\n0\n0\n0\n0\n5\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n9\n0\n0\n0\n0\n0\n0\n0\n20\n\n\n\"Felisha\"\n1965\n0\n0\n0\n0\n5\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n5\n0\n0\n0\n0\n0\n0\n0\n10\n\n\n\"Felisha\"\n1966\n0\n0\n0\n0\n0\n0\n0\n0\n0\n5\n0\n0\n0\n0\n5\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n5\n0\n5\n0\n0\n0\n0\n0\n0\n5\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n25\n\n\n\"Felisha\"\n1967\n0\n7\n0\n0\n0\n0\n0\n0\n0\n0\n5\n0\n0\n0\n0\n0\n0\n0\n6\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n6\n0\n0\n0\n0\n0\n0\n0\n24\n\n\n\"Felisha\"\n1968\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n5\n0\n0\n0\n7\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n6\n0\n0\n0\n0\n0\n0\n0\n18\n\n\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n\n\n\"Felisha\"\n2002\n0\n0\n0\n0\n5\n0\n0\n0\n0\n5\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n5\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n15\n\n\n\"Felisha\"\n2003\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n5\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n5\n\n\n\"Felisha\"\n2004\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n8\n0\n0\n0\n0\n0\n0\n0\n8\n\n\n\"Felisha\"\n2005\n0\n0\n0\n0\n5\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n5\n\n\n\"Felisha\"\n2007\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n6\n0\n0\n0\n0\n0\n0\n0\n6",
+    "crumbs": [
+      "Data Exploration",
+      "Project 1"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Exploration/project1.html#question-2",
+    "href": "Cleansing_Exploration/project1.html#question-2",
+    "title": "Client Report - Exploring Names",
+    "section": "QUESTION 2",
+    "text": "QUESTION 2\nWhat year had the most babies named ‘David’? How many babies were named ‘David’ that year?\nThe year that had the most babies named David was 1955 with 86389 babies using it.\nI used a filter with the name david, a sort for the total column and used head(1) to only see the top row.\nAI use reflection\nLink to the original chat:\nhttps://chatgpt.com/share/6ab494f6-e0bc-83e8-b468-bb52c2922092\nThe Process How exactly did you use the tool?\nI was having problems with the sorting because it was not showing the year where the most Davids were born. With the help of AI I learned that I could use descending = True to get the result I need\nThe Impact How did using AI impact your learning? It helped me to know why my code was not working and gave me different options on how to solve it.\n\n\nShow the code\n# Q2\ndf.filter(pl.col(\"name\")==\"David\").sort(\"Total\", descending = True).head(1)\n\n\n\nshape: (1, 54)\n\n\n\nname\nyear\nAK\nAL\nAR\nAZ\nCA\nCO\nCT\nDC\nDE\nFL\nGA\nHI\nIA\nID\nIL\nIN\nKS\nKY\nLA\nMA\nMD\nME\nMI\nMN\nMO\nMS\nMT\nNC\nND\nNE\nNH\nNJ\nNM\nNV\nNY\nOH\nOK\nOR\nPA\nRI\nSC\nSD\nTN\nTX\nUT\nVA\nVT\nWA\nWI\nWV\nWY\nTotal\n\n\nstr\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\n\n\n\n\n\"David\"\n1955\n179\n1207\n642\n612\n7397\n968\n1344\n526\n262\n1537\n1683\n218\n1604\n332\n4755\n2708\n1165\n1501\n1232\n2885\n1333\n554\n4600\n2048\n2123\n780\n328\n1892\n325\n778\n375\n2078\n482\n125\n6224\n5504\n1143\n901\n5956\n620\n919\n401\n1625\n4646\n560\n1771\n260\n1541\n2403\n1144\n193\n86389",
+    "crumbs": [
+      "Data Exploration",
+      "Project 1"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Exploration/project1.html#question-3",
+    "href": "Cleansing_Exploration/project1.html#question-3",
+    "title": "Client Report - Exploring Names",
+    "section": "QUESTION 3",
+    "text": "QUESTION 3\nWhat year did your name hit its peak? How many babies were named your name in that year?\nThe year where the most Luis were born was in 2007. I was surprised, I didn’t think my name would be on this list. I used the same code as in the last question with the difference of using a different name.\nAI use reflection\nLink to the original chat:\nI did not use AI for this question, I just changed a value on my last code.\nThe Process How exactly did you use the tool?\nI did not use AI for this question, I just changed a value on my last code.\nThe Impact How did using AI impact your learning?\nI did not use AI for this question, I just changed a value on my last code.\n\n\nShow the code\ndf.filter(pl.col(\"name\")==\"Luis\").sort(\"Total\", descending = True).head(1)\n\n\n\nshape: (1, 54)\n\n\n\nname\nyear\nAK\nAL\nAR\nAZ\nCA\nCO\nCT\nDC\nDE\nFL\nGA\nHI\nIA\nID\nIL\nIN\nKS\nKY\nLA\nMA\nMD\nME\nMI\nMN\nMO\nMS\nMT\nNC\nND\nNE\nNH\nNJ\nNM\nNV\nNY\nOH\nOK\nOR\nPA\nRI\nSC\nSD\nTN\nTX\nUT\nVA\nVT\nWA\nWI\nWV\nWY\nTotal\n\n\nstr\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\n\n\n\n\n\"Luis\"\n2007\n0\n61\n54\n507\n2009\n180\n61\n15\n15\n482\n227\n0\n36\n31\n358\n78\n53\n37\n19\n107\n53\n0\n63\n66\n48\n19\n0\n221\n0\n33\n0\n182\n106\n127\n396\n59\n77\n99\n118\n22\n55\n0\n94\n1488\n68\n109\n0\n132\n66\n6\n7\n8044",
+    "crumbs": [
+      "Data Exploration",
+      "Project 1"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Exploration/project1.html#question-4",
+    "href": "Cleansing_Exploration/project1.html#question-4",
+    "title": "Client Report - Exploring Names",
+    "section": "QUESTION 4",
+    "text": "QUESTION 4\nIn the most recent year, what was the most common female name in Utah?__\nBecause the dataset does not include sex, I cannot identify female names with certainty. Based on the common use of the names in the results, I assume Olivia is the first female name listed. In 2024, Olivia was the most common assumed female name in Utah, with 215 babies given that name.\nAI use reflection_\nLink to the original chat:\nhttps://chatgpt.com/share/6ab494f6-e0bc-83e8-b468-bb52c2922092\nThe Process How exactly did you use the tool?\nI tried using AI to show me how to find the female name in my dataset, but it helped me to realize that there is not a way to filter through sex. It also helped me to know how to sort through more than one column. At first, I was having trouble finding out how to sort through both columns.\nThe Impact How did using AI impact your learning?\nIt helped me not to loose time looking for a sex column because it does not exist. It also showed me that i can just separate with a comma the column names in sort if I want to sort by more than a single column\n\n\nShow the code\n# Q5\ndf.filter(pl.col(\"UT\")&gt; 0).sort([\"year\", \"UT\"], descending = [True, True])\n\n\n\nshape: (96_013, 54)\n\n\n\nname\nyear\nAK\nAL\nAR\nAZ\nCA\nCO\nCT\nDC\nDE\nFL\nGA\nHI\nIA\nID\nIL\nIN\nKS\nKY\nLA\nMA\nMD\nME\nMI\nMN\nMO\nMS\nMT\nNC\nND\nNE\nNH\nNJ\nNM\nNV\nNY\nOH\nOK\nOR\nPA\nRI\nSC\nSD\nTN\nTX\nUT\nVA\nVT\nWA\nWI\nWV\nWY\nTotal\n\n\nstr\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\n\n\n\n\n\"Oliver\"\n2024\n52\n181\n159\n343\n1544\n367\n170\n37\n44\n840\n460\n30\n192\n143\n556\n397\n174\n244\n160\n346\n211\n79\n454\n325\n425\n68\n58\n536\n56\n137\n90\n309\n59\n109\n673\n617\n210\n237\n597\n44\n216\n52\n427\n1314\n285\n391\n34\n448\n314\n102\n27\n15343\n\n\n\"Liam\"\n2024\n39\n277\n173\n504\n2716\n423\n253\n56\n74\n1818\n771\n40\n164\n105\n737\n384\n150\n256\n261\n441\n455\n42\n407\n340\n279\n102\n43\n745\n42\n105\n60\n773\n95\n213\n1445\n563\n262\n201\n611\n74\n295\n52\n532\n3084\n260\n585\n17\n444\n296\n79\n21\n22164\n\n\n\"Henry\"\n2024\n33\n195\n107\n182\n881\n282\n139\n51\n25\n483\n352\n20\n187\n113\n463\n293\n146\n166\n140\n344\n175\n51\n428\n326\n323\n80\n35\n419\n49\n113\n82\n240\n36\n48\n542\n509\n113\n156\n468\n46\n188\n51\n323\n840\n238\n352\n28\n318\n303\n44\n21\n11547\n\n\n\"William\"\n2024\n22\n314\n104\n168\n790\n191\n113\n40\n29\n456\n462\n23\n103\n74\n357\n235\n113\n196\n172\n258\n168\n36\n272\n195\n249\n161\n45\n501\n28\n71\n53\n214\n38\n70\n475\n371\n134\n130\n333\n26\n274\n36\n421\n930\n218\n397\n12\n253\n194\n49\n22\n10596\n\n\n\"Olivia\"\n2024\n36\n224\n132\n346\n1931\n277\n167\n43\n32\n1142\n451\n40\n119\n89\n501\n251\n151\n158\n204\n339\n231\n51\n316\n208\n252\n93\n37\n469\n30\n82\n55\n418\n68\n159\n777\n420\n165\n164\n513\n40\n197\n38\n304\n1757\n215\n362\n18\n354\n209\n72\n11\n14718\n\n\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n\n\n\"Norman\"\n1910\n0\n10\n8\n0\n14\n5\n7\n0\n0\n0\n21\n0\n0\n0\n31\n9\n6\n10\n7\n20\n17\n8\n29\n19\n14\n9\n7\n20\n0\n5\n0\n12\n0\n0\n46\n18\n8\n0\n62\n0\n9\n0\n12\n15\n5\n30\n0\n10\n19\n12\n0\n534\n\n\n\"Ila\"\n1910\n0\n24\n8\n0\n5\n0\n0\n0\n0\n0\n9\n0\n7\n0\n0\n0\n5\n0\n6\n0\n0\n0\n11\n0\n7\n7\n0\n12\n0\n0\n0\n0\n0\n0\n0\n5\n6\n0\n0\n0\n0\n0\n9\n29\n5\n0\n0\n0\n0\n0\n0\n155\n\n\n\"Don\"\n1910\n0\n0\n8\n0\n6\n0\n0\n0\n0\n0\n0\n0\n8\n5\n11\n6\n7\n0\n0\n0\n0\n0\n7\n0\n7\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n5\n0\n0\n5\n0\n0\n0\n0\n8\n5\n0\n0\n9\n0\n0\n0\n97\n\n\n\"Eleanor\"\n1910\n0\n8\n6\n5\n60\n12\n26\n12\n8\n10\n23\n0\n32\n5\n169\n21\n12\n10\n14\n137\n31\n21\n88\n58\n40\n13\n7\n10\n14\n14\n8\n83\n0\n0\n260\n117\n8\n13\n242\n9\n11\n10\n12\n28\n5\n27\n5\n8\n64\n14\n0\n1790\n\n\n\"Opal\"\n1910\n0\n22\n66\n0\n0\n7\n0\n0\n0\n0\n17\n0\n49\n0\n75\n42\n46\n55\n8\n0\n0\n0\n12\n5\n118\n12\n0\n5\n0\n27\n0\n0\n0\n0\n0\n42\n108\n7\n15\n0\n0\n9\n39\n146\n5\n8\n0\n9\n0\n67\n0\n1021",
+    "crumbs": [
+      "Data Exploration",
+      "Project 1"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Exploration/project2.html#question-1",
+    "href": "Cleansing_Exploration/project2.html#question-1",
+    "title": "Client Report - Famous Names",
+    "section": "QUESTION 1",
+    "text": "QUESTION 1\n\nMake a new column that represents the total number of babies with your name for only those states in which you have lived. (If you have only ever lived in one state, pick at least one other state so you get practice summing across columns). Make a graph displaying that total for your name over time.\ntype your results and analysis here\nBased on our graph we can suggest that the year where the most babies named Luis in Utah and Idaho is 2007 with around 110 babies. After its highest peak in 2007 it has a large decline in numbers. The red line marks the year I was born, 2002.\nAI use reflection Link to the original chat:\nhttps://chatgpt.com/share/6abddfaa-6638-83e8-bbe4-a7aa34a2c339\nThe Process How exactly did you use the tool?\nI had problems with the parentheses. I closed them too early and I could not get the graph to display correclty. With the help of AI, i realized where my mistake was and I corrected it.\nThe Impact How did using AI impact your learning?\nIt helped me learn to recognize where I open parentheses, so I can make sure to close them correctly and avoid errors and wasted time later.\n\n\nShow the code\nluis_states = (\ndf\n.filter(pl.col(\"name\") == \"Luis\")\n.with_columns((pl.col(\"UT\") + pl.col(\"ID\")).alias(\"luis.total\"))\n)\n\n\n`\n\n\nShow the code\nggplot(luis_states,aes(x=\"year\", y = \"luis.total\")) + geom_line() + labs(title = \"Babies named Luis where I have lived\", x = \"Year\", y = \" Number of babies named Luis\") + geom_vline(xintercept = 2002, color = \"red\") + scale_x_continuous(\n    breaks=[1920, 1940, 1960, 1980, 2000, 2020],\n    labels=[\"1920\", \"1940\", \"1960\", \"1980\", \"2000\", \"2020\"]\n)",
+    "crumbs": [
+      "Data Exploration",
+      "Project 2"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Exploration/project2.html#question-2",
+    "href": "Cleansing_Exploration/project2.html#question-2",
+    "title": "Client Report - Famous Names",
+    "section": "QUESTION 2",
+    "text": "QUESTION 2\n\nLet’s look at a name that is special for members of the church: Brigham. For each year, calculate what proportion of babies named Brigham were born in Idaho and Utah? Make a graph displaying the proportion over time.\n\nIt looks like the name Brigham was very rare during the 1970s until the 1990s, and if someone was named Brigham, it was in Utah or Idaho. In recent years, Idaho and Utah account for around 50% of all babies named Brigham in the US. It is important to note that as few people have been named Brigham, small changes in numbers can change the proportion a lot.\nAI use reflection Link to the original chat:\nhttps://chatgpt.com/share/6abddfaa-6638-83e8-bbe4-a7aa34a2c339\nThe Process How exactly did you use the tool?\nI was very confused on how to make a division, and AI gave me the guidance and examples I needed. I also thought at first that my graph was incorrect because of the big changes it suddenly had, but AI told me I was correct.\nThe Impact How did using AI impact your learning? It helped me to learn stuff that I could have found in the book, but not as with many examples as I can get with the help of AI. It also gave me confidence that my process and results were correct when I thought they were not.\n\n\nShow the code\nbrigham = (df.filter(pl.col(\"name\") == \"Brigham\")\n.with_columns(((pl.col(\"ID\") + pl.col(\"UT\")) / pl.col(\"Total\")). alias(\"proportion\")))\n\nggplot(brigham, aes (x = \"year\", y = \"proportion\")) + geom_line() + labs (title = \"Proportion of babies named Brigham\", x = \"Year\", y = \" Proportion \") + scale_x_continuous(\n    breaks=[1920, 1940, 1960, 1980, 2000, 2020],\n    labels=[\"1920\", \"1940\", \"1960\", \"1980\", \"2000\", \"2020\"]\n)",
+    "crumbs": [
+      "Data Exploration",
+      "Project 2"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Exploration/project2.html#question-3",
+    "href": "Cleansing_Exploration/project2.html#question-3",
+    "title": "Client Report - Famous Names",
+    "section": "QUESTION 3",
+    "text": "QUESTION 3\n\nConsider doing some data validation. For the name David, calculate a sum of all 50 states and District of Columbia for each year. Now compare that total to the value in the ‘Total’ column. In which years, if any, do they not agree?\n\nAfter doing a query that sums horizontally every column and compares it with the total we can affirm that there is not any value in the Total column that is not the same as the count of all babies named David in every state in the US.\nAI use reflection Link to the original chat:\nhttps://chatgpt.com/share/6abddfaa-6638-83e8-bbe4-a7aa34a2c339\nThe Process How exactly did you use the tool?\nI struggled a lot with this one, the book does not show how to do this and we were not taught in class. I had to ask to AI how to sum horizontally and how I could solve this problem. After getting instruction from AI and watching examples I was able to do this query. I had to get help from AI to correct it many times.\nThe Impact How did using AI impact your learning? It helped me to learn a topic that I was not taught in class or the book. I would have been in great trouble and frustration otherwise.\n\n\nShow the code\n# Q3\n\ndavid_check = (df.filter(pl.col(\"name\") == \"David\").with_columns(pl.sum_horizontal( pl.all().exclude([\"name\", \"year\", \"Total\"])).alias(\"state_sum\")).filter(pl.col(\"state_sum\") != pl.col(\"Total\")).select(\"year\", \"Total\", \"state_sum\")\n)\ndavid_check\n\n\n\nshape: (0, 3)\n\n\n\nyear\nTotal\nstate_sum\n\n\ni64\ni64\ni64",
+    "crumbs": [
+      "Data Exploration",
+      "Project 2"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Exploration/project2.html#question-4",
+    "href": "Cleansing_Exploration/project2.html#question-4",
+    "title": "Client Report - Exploring Names",
+    "section": "QUESTION 4",
+    "text": "QUESTION 4\nIn the most recent year, what was the most common female name in Utah?__\nBecause the dataset does not include sex, I cannot identify female names with certainty. Based on the common use of the names in the results, I assume Olivia is the first female name listed. In 2024, Olivia was the most common assumed female name in Utah, with 215 babies given that name.\nAI use reflection_\nLink to the original chat:\nhttps://chatgpt.com/share/6ab494f6-e0bc-83e8-b468-bb52c2922092\nThe Process How exactly did you use the tool?\nI tried using AI to show me how to find the female name in my dataset, but it helped me to realize that there is not a way to filter through sex. It also helped me to know how to sort through more than one column. At first, I was having trouble finding out how to sort through both columns.\nThe Impact How did using AI impact your learning?\nIt helped me not to loose time looking for a sex column because it does not exist. It also showed me that i can just separate with a comma the column names in sort if I want to sort by more than a single column\n\n\nShow the code\n# Q5\ndf.filter(pl.col(\"UT\")&gt; 0).sort([\"year\", \"UT\"], descending = [True, True])\n\n\n\nshape: (96_013, 54)\n\n\n\nname\nyear\nAK\nAL\nAR\nAZ\nCA\nCO\nCT\nDC\nDE\nFL\nGA\nHI\nIA\nID\nIL\nIN\nKS\nKY\nLA\nMA\nMD\nME\nMI\nMN\nMO\nMS\nMT\nNC\nND\nNE\nNH\nNJ\nNM\nNV\nNY\nOH\nOK\nOR\nPA\nRI\nSC\nSD\nTN\nTX\nUT\nVA\nVT\nWA\nWI\nWV\nWY\nTotal\n\n\nstr\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\ni64\n\n\n\n\n\"Oliver\"\n2024\n52\n181\n159\n343\n1544\n367\n170\n37\n44\n840\n460\n30\n192\n143\n556\n397\n174\n244\n160\n346\n211\n79\n454\n325\n425\n68\n58\n536\n56\n137\n90\n309\n59\n109\n673\n617\n210\n237\n597\n44\n216\n52\n427\n1314\n285\n391\n34\n448\n314\n102\n27\n15343\n\n\n\"Liam\"\n2024\n39\n277\n173\n504\n2716\n423\n253\n56\n74\n1818\n771\n40\n164\n105\n737\n384\n150\n256\n261\n441\n455\n42\n407\n340\n279\n102\n43\n745\n42\n105\n60\n773\n95\n213\n1445\n563\n262\n201\n611\n74\n295\n52\n532\n3084\n260\n585\n17\n444\n296\n79\n21\n22164\n\n\n\"Henry\"\n2024\n33\n195\n107\n182\n881\n282\n139\n51\n25\n483\n352\n20\n187\n113\n463\n293\n146\n166\n140\n344\n175\n51\n428\n326\n323\n80\n35\n419\n49\n113\n82\n240\n36\n48\n542\n509\n113\n156\n468\n46\n188\n51\n323\n840\n238\n352\n28\n318\n303\n44\n21\n11547\n\n\n\"William\"\n2024\n22\n314\n104\n168\n790\n191\n113\n40\n29\n456\n462\n23\n103\n74\n357\n235\n113\n196\n172\n258\n168\n36\n272\n195\n249\n161\n45\n501\n28\n71\n53\n214\n38\n70\n475\n371\n134\n130\n333\n26\n274\n36\n421\n930\n218\n397\n12\n253\n194\n49\n22\n10596\n\n\n\"Olivia\"\n2024\n36\n224\n132\n346\n1931\n277\n167\n43\n32\n1142\n451\n40\n119\n89\n501\n251\n151\n158\n204\n339\n231\n51\n316\n208\n252\n93\n37\n469\n30\n82\n55\n418\n68\n159\n777\n420\n165\n164\n513\n40\n197\n38\n304\n1757\n215\n362\n18\n354\n209\n72\n11\n14718\n\n\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n…\n\n\n\"Norman\"\n1910\n0\n10\n8\n0\n14\n5\n7\n0\n0\n0\n21\n0\n0\n0\n31\n9\n6\n10\n7\n20\n17\n8\n29\n19\n14\n9\n7\n20\n0\n5\n0\n12\n0\n0\n46\n18\n8\n0\n62\n0\n9\n0\n12\n15\n5\n30\n0\n10\n19\n12\n0\n534\n\n\n\"Ila\"\n1910\n0\n24\n8\n0\n5\n0\n0\n0\n0\n0\n9\n0\n7\n0\n0\n0\n5\n0\n6\n0\n0\n0\n11\n0\n7\n7\n0\n12\n0\n0\n0\n0\n0\n0\n0\n5\n6\n0\n0\n0\n0\n0\n9\n29\n5\n0\n0\n0\n0\n0\n0\n155\n\n\n\"Don\"\n1910\n0\n0\n8\n0\n6\n0\n0\n0\n0\n0\n0\n0\n8\n5\n11\n6\n7\n0\n0\n0\n0\n0\n7\n0\n7\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n5\n0\n0\n5\n0\n0\n0\n0\n8\n5\n0\n0\n9\n0\n0\n0\n97\n\n\n\"Eleanor\"\n1910\n0\n8\n6\n5\n60\n12\n26\n12\n8\n10\n23\n0\n32\n5\n169\n21\n12\n10\n14\n137\n31\n21\n88\n58\n40\n13\n7\n10\n14\n14\n8\n83\n0\n0\n260\n117\n8\n13\n242\n9\n11\n10\n12\n28\n5\n27\n5\n8\n64\n14\n0\n1790\n\n\n\"Opal\"\n1910\n0\n22\n66\n0\n0\n7\n0\n0\n0\n0\n17\n0\n49\n0\n75\n42\n46\n55\n8\n0\n0\n0\n12\n5\n118\n12\n0\n5\n0\n27\n0\n0\n0\n0\n0\n42\n108\n7\n15\n0\n0\n9\n39\n146\n5\n8\n0\n9\n0\n67\n0\n1021",
+    "crumbs": [
+      "Data Exploration",
+      "Project 2"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Exploration/project3.html#question-1",
+    "href": "Cleansing_Exploration/project3.html#question-1",
+    "title": "Client Report - What’s in a Name?",
+    "section": "QUESTION 1",
+    "text": "QUESTION 1\n\nHow does your name at your birth year compare to its use historically? Your must provide a chart. The years labels on your charts should not include a comma.\nLuis became most popular around 2005. Since I was born in 2002, I got the name during a time when many other babies were also being named Luis. After that peak, though, its popularity dropped a lot.\nAI use reflection\nLink to the original chat: https://chatgpt.com/share/6abdc374-51fc-83e8-93c4-be837c091b95\nThe Process How exactly did you use the tool?\nI was having problems to figure out how to create a line that helped me do a comparison on my name use. It gave me some suggestions, too complicated at first, but after a while it gave me the amazing idea of just putting a vertical red line.\nI also had to use AI to learn how to stop the years from showing the commas.\nFinally, I also had problems with geom_text, AI helped me to know where to locate it and where my errors with () are\nThe Impact\nHow did using AI impact your learning? I am new to this, and receiving suggestions when I do not have a great knowledge about the topic is great. I would have been stuck otherwise.\n\n\nShow the code\n# Q1\n##\n##luis = (\n##df.filter((pl.col(\"name\")== \"Luis\") & (pl.col(\"year\") == 2002)))\n\n\nluis1 = (\n    df.filter(pl.col(\"name\") == \"Luis\")\n    .select(\"year\", \"Total\")\n    .sort(\"year\"))\n\n\n\n(\nggplot(luis1, aes(x= \"year\", y = \"Total\")) + geom_line()  + geom_vline(xintercept = 2002, color = \"red\") +  geom_text(\n    x=2002, y=25000, label=\"I was born in 2002\" )\n    + labs (\n  title = \"Historical use of the name Luis\" , x= \"Year\", y=\"Total number of babies named Luis\"\n) \n+ scale_x_continuous(\n    breaks=[1920, 1940, 1960, 1980, 2000, 2020],\n    labels=[\"1920\", \"1940\", \"1960\", \"1980\", \"2000\", \"2020\"]\n)\n\n)",
+    "crumbs": [
+      "Data Exploration",
+      "Project 3"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Exploration/project3.html#question-2",
+    "href": "Cleansing_Exploration/project3.html#question-2",
+    "title": "Client Report - What’s in a Name?",
+    "section": "QUESTION 2",
+    "text": "QUESTION 2\nThink of a unique name from a famous movie. Plot the usage of that name and see how changes line up with the movie release. Does it look like the movie had an effect on usage?\nThe release of the movie Titanic does seem to have an effect on the number of babies named Jack. However, it is important to note that the name was already becoming popular a few years before the movie came out, but it increased much more after 1997. Our findings suggest that Titanic may have helped make the name Jack more popular.\nAI use reflection\nLink to the original chat:\nhttps://chatgpt.com/share/6abdc374-51fc-83e8-93c4-be837c091b95\nThe Process How exactly did you use the tool?\nFor this question I used AI to solve some syntax problems where I located some parenthesis at the wrong place and I could not find where.\nThe Impact\nHow did using AI impact your learning? AI helped me to know how to better organize my query to make it easier to locate misplaced parenthesis.\n\n\nShow the code\n# Q2\n\njack = (df.filter(pl.col(\"name\") == \"Jack\").select(\"year\", \"Total\").sort(\"year\"))\n(\nggplot(jack, aes(x= \"year\", y = \"Total\")) + geom_line() + geom_vline(xintercept = 1997, color = \"red\") + geom_text(x = 1997, y = 12000, label = \"Year where Titanic was released\") + labs (\n  title = \"Historical use of the name Jack\" , x= \"Year\", y=\"Total number of babies named Jack\"\n) \n\n+ scale_x_continuous(\n    breaks=[1920, 1940, 1960, 1980, 2000, 2020],\n    labels=[\"1920\", \"1940\", \"1960\", \"1980\", \"2000\", \"2020\"]\n)\n\n)",
+    "crumbs": [
+      "Data Exploration",
+      "Project 3"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Exploration/project3.html#question-3",
+    "href": "Cleansing_Exploration/project3.html#question-3",
+    "title": "Client Report - What’s in a Name?",
+    "section": "QUESTION 3",
+    "text": "QUESTION 3\nMary, Martha, Peter, and Paul are all Christian names. From 1920 - 2000, compare the name usage of each of the four names in a single chart. What trends do you notice?\nMary was the most popular name through the 1950s. Paul and Peter became more popular between 1940s and 1960s before declining. Martha was way less common than Mary, and it also started declining after the 1950s. The 4 names became less popular by the 2000.\nAI use reflection\nLink to the original chat:\nhttps://chatgpt.com/share/6abdc374-51fc-83e8-93c4-be837c091b95\nThe Process How exactly did you use the tool?\nI used AI to troubleshoot the problems I had while doing this query. For example, it helped me to know I have to use .is_in, is_between and to put the column name in sort. B Without it, it would have taken me a long time to find those mistakes\nThe Impact\nHow did using AI impact your learning? It helped me to use my time more efficiently. If I did not have AI, this question would have taken me hours more. Now I have time to focus more time in other assignments.\n\n\nShow the code\n# Q3\n\nnamess = (\n    df\n    .filter\n      (pl.col (\"name\").is_in([\"Mary\" , \"Martha\" , \"Peter\" , \"Paul\"]) & pl.col (\"year\").is_between(1920, 2000))\n      .select (\"name\", \"year\", \"Total\").sort(\"name\",\"year\"))\n\n(\nggplot(namess, aes(x = \"year\", y = \"Total\", color = \"name\")) + geom_line()  + labs (\n  title = \"Historical use of the names Mary, Martha, Peter, and Paul\" , x= \"Year\", y=\"Total number of babies\")\n\n+ scale_x_continuous(\n    breaks=[1920, 1940, 1960, 1980, 2000, 2020],\n    labels=[\"1920\", \"1940\", \"1960\", \"1980\", \"2000\", \"2020\"]\n))",
+    "crumbs": [
+      "Data Exploration",
+      "Project 3"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Projects/project1.html#question-1",
+    "href": "Cleansing_Projects/project1.html#question-1",
+    "title": "Client Report - Flights: Creating New Columns",
+    "section": "QUESTION 1",
+    "text": "QUESTION 1\n\nCreate a new ‘season’ column. Define ‘season’ as:\n\nWinter for January, Febuary (note the mispelling), March\nSpring for April, May, June\nSummer for July, August, September\nFall for October, November, December\nAll other rows can be assigned a value of ‘Unknown’\n\n\nNo discussion needed for this question\nAI use reflection\nLink to the original chat:\nhttps://chatgpt.com/share/6ac70c86-ef1c-83e8-8707-8f6502b597d8\nThe Process How exactly did you use the tool?\nI had some problems loading the data and fixing some details with parenthesis. I also was not using pl.when, which was creating problems. The Impact How did using AI impact your learning?\nIt helped me to learn how to apply specific topics in the book to the work I am doing. It is also helping to learn how to work with parenthesis more effectively.\n\n\nShow the code\nmonth = df.with_columns(\npl.when(pl.col(\"month\").is_in([\"January\", \"February\", \"Febuary\", \"March\"]))\n.then(pl.lit(\"Winter\"))\n.when(pl.col(\"month\").is_in([\"April\", \"May\", \"June\"]))\n.then(pl.lit(\"Spring\"))\n.when(pl.col(\"month\").is_in([\"July\", \"August\", \"September\"]))\n.then(pl.lit(\"Summer\"))\n.when(pl.col(\"month\").is_in([\"October\", \"November\", \"December\"]))\n.then(pl.lit(\"Fall\"))\n.otherwise(pl.lit(\"Unknown\"))\n.alias(\"season\")\n)\n\nmonth.select(\"month\", \"season\").head(5)\n\n\n\nshape: (5, 2)\n\n\n\nmonth\nseason\n\n\nstr\nstr\n\n\n\n\n\"January\"\n\"Winter\"\n\n\n\"January\"\n\"Winter\"\n\n\n\"January\"\n\"Winter\"\n\n\n\"January\"\n\"Winter\"\n\n\n\"January\"\n\"Winter\"",
+    "crumbs": [
+      "Data Cleansing",
+      "Project 1"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Projects/project1.html#question-2",
+    "href": "Cleansing_Projects/project1.html#question-2",
+    "title": "Client Report - Flights: Creating New Columns",
+    "section": "QUESTION 2",
+    "text": "QUESTION 2\n\nDivide all the columns by 1000 whose name starts with num_of. Be sure to first filter out rows that contain problematic values for the columns like -999 or 1500+.\n\nNo discussion needed for this question\nAI use reflection\nLink to the original chat:\nhttps://chatgpt.com/share/6ac70c86-ef1c-83e8-8707-8f6502b597d8\nThe Process How exactly did you use the tool?\nI was so confused on this question. I had no idea how to first make all values numbers and how to take out more than a single value at once. With AI I was able to see examples and ask. The book is tedious, AI is more digestible.\nThe Impact How did using AI impact your learning?\nIt helped me to use time more effectively by letting me know why I was not getting any columns on my result, it is because every column has values over 1500. It also helped me learn how to make all values number format.\n\n\nShow the code\nnum_cols = pl.selectors.starts_with(\"num_of_\")\n\n\ndfe = (month.with_columns(num_cols.cast(pl.Float64, strict = False)) .filter(pl.all_horizontal(num_cols &gt;= 0))\n.with_columns(num_cols / 1000))\ndfe.select(num_cols).head(5)\n\n\n\nshape: (5, 7)\n\n\n\nnum_of_flights_total\nnum_of_delays_carrier\nnum_of_delays_late_aircraft\nnum_of_delays_nas\nnum_of_delays_security\nnum_of_delays_weather\nnum_of_delays_total\n\n\nf64\nf64\nf64\nf64\nf64\nf64\nf64\n\n\n\n\n12.687\n1.041\n0.928\n0.935\n0.011\n0.233\n3.153\n\n\n12.381\n0.414\n1.058\n0.895\n0.004\n0.061\n2.43\n\n\n28.194\n1.197\n2.255\n5.415\n0.005\n0.306\n9.178\n\n\n7.283\n0.572\n0.68\n0.638\n0.007\n0.056\n1.952\n\n\n10.274\n0.798\n0.733\n1.166\n0.007\n0.114\n2.816",
+    "crumbs": [
+      "Data Cleansing",
+      "Project 1"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Projects/project1.html#question-3",
+    "href": "Cleansing_Projects/project1.html#question-3",
+    "title": "Client Report - Flights: Creating New Columns",
+    "section": "QUESTION 3",
+    "text": "QUESTION 3\n\nAccording to the BTS website, the “Weather” category only accounts for severe weather delays. Mild weather delays are not counted in the “Weather” category, but are actually included in both the “nas” and “late_aircraft” categories. Using the columns you modified in the bullet above, your job is to create a new column that calculates the total number of flights (in 1,000’s) delayed by weather (both severe and mild). Show your work by printing the first 5 rows of the dataset. Use these three rules for your calculations:\n\n100% of delayed flights in the Weather category are due to weather\n\n30% of all delayed flights in the “late_aircraft” category are due to weather\n\nFrom April through August, 40% of delayed flights in the NAS category are due to weather. The rest of the months, the proportion rises to 65%\n\n\nNo discussion needed for this question\nAI use reflection\nLink to the original chat:\nhttps://chatgpt.com/share/6ac70c86-ef1c-83e8-8707-8f6502b597d8\nThe Process How exactly did you use the tool?\nI had problems with the previous task, so I asked AI to guide me on how to do this task as if I was doing it after task 1.\nThe Impact How did using AI impact your learning?\nIt helped me to have the guidance I needed to start this question after being lost because of getting an empty value at the last question. it also taight me why do we need this section month = df.with_columns(w_delayed.alias(“num_of_delays_weather_total”))\n\n\nShow the code\nw_delayed = pl.col(\"num_of_delays_weather\")+ 0.30 * pl.col(\"num_of_delays_late_aircraft\") + pl.when(pl.col(\"month\").is_in([\"April\", \"May\", \"June\", \"July\",\"August\"])).then(0.40 * pl.col(\"num_of_delays_nas\")).otherwise(0.65* pl.col(\"num_of_delays_nas\"))\n\nmonth = dfe.with_columns(w_delayed.alias(\"num_of_delays_weather_total\"))\n\nmonth.select(\"month\", \"num_of_delays_weather\", \"num_of_delays_late_aircraft\", \"num_of_delays_nas\",\"num_of_delays_weather_total\").head(5)\n\n\n\nshape: (5, 5)\n\n\n\nmonth\nnum_of_delays_weather\nnum_of_delays_late_aircraft\nnum_of_delays_nas\nnum_of_delays_weather_total\n\n\nstr\nf64\nf64\nf64\nf64\n\n\n\n\n\"January\"\n0.233\n0.928\n0.935\n1.11915\n\n\n\"January\"\n0.061\n1.058\n0.895\n0.96015\n\n\n\"January\"\n0.306\n2.255\n5.415\n4.50225\n\n\n\"January\"\n0.056\n0.68\n0.638\n0.6747\n\n\n\"January\"\n0.114\n0.733\n1.166\n1.0918",
+    "crumbs": [
+      "Data Cleansing",
+      "Project 1"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Projects/project1.html#question-4",
+    "href": "Cleansing_Projects/project1.html#question-4",
+    "title": "Client Report - Flights: Creating New Columns",
+    "section": "QUESTION 4",
+    "text": "QUESTION 4\n\nUsing the new weather variable calculated above, create a boxplot showing the distribution of flights delayed by weather for each season. Describe what you learn from this graph.\n\nWinter is the season of the year with the most number of delayed flights, Fall is the one with the least. Spring and summer have approximatelly the same ammount.\nAI use reflection\nLink to the original chat:\nhttps://chatgpt.com/share/6ac70c86-ef1c-83e8-8707-8f6502b597d8\nThe Process How exactly did you use the tool?\nI used it to learn how to do boxplots and to download/import the extra libraries I need.\nThe Impact How did using AI impact your learning?\nIt helped me to learn how to do a boxplot. I could not find how to do it in the book, and it would have taken me much longer to know which libraries I need and how to apply them to my data. It also helped me to turn my columns into pandas, as my data was not working with the new libraries.\n\n\nShow the code\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\nsns.boxplot(data = month.to_pandas(),\nx=\"season\", y = \"num_of_delays_weather_total\")",
+    "crumbs": [
+      "Data Cleansing",
+      "Project 1"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Projects/project2.html#question-1",
+    "href": "Cleansing_Projects/project2.html#question-1",
+    "title": "Client Report - Missing values",
+    "section": "QUESTION 1",
+    "text": "QUESTION 1\n\nConvert values to missing Start with a fresh copy of the flights dataset by reading it in from the link provided above (as opposed to starting with the dataset you ended with in the last assignment). Identify data values that are problematic, non-sense or impossible and change them to be missing. In your report include one record example (one row) from your clean data, in the raw JSON format. Your example should display at least one missing value so that we can verify it was done correctly. (Note: JSON will convert NaN’s to null). Describe your process for finding values that needed to be changed, and how you changed them.\n\nTo find values that needed to be changed I downloaded the data and through making an Excel table I was able to sort the values and find the ones that should be changed to null values\nhttps://chatgpt.com/share/6ad54b2a-57ac-83e8-8ff0-3390ee7453b1\nI used AI to learn how to replace specific columns in columns where we only have Int64 values. It also showed me how to kee the values when they should not be changed. It helped me to learn new methods that the book doe snot teach.\n\n\nShow the code\nimport json\n\ndf_clean = df.with_columns(pl.when(pl.col(pl.Int64)&lt;0).then(None).otherwise(pl.col(pl.Int64)).name.keep()\n)\n\ndf_clean = df_clean.with_columns(pl.col(\"^.*num_of.*$\").cast(pl.Float64, strict=False))\n\n\ndf_clean_show = df_clean.filter(pl.any_horizontal(pl.all().is_null()))\n\nprint(df_clean_show.head(1).write_json())\n\n\n[{\"airport_code\":\"ATL\",\"airport_name\":\"Atlanta, GA: Hartsfield-Jackson Atlanta International\",\"month\":\"January\",\"year\":2005,\"num_of_flights_total\":35048.0,\"num_of_delays_carrier\":null,\"num_of_delays_late_aircraft\":null,\"num_of_delays_nas\":4598.0,\"num_of_delays_security\":10.0,\"num_of_delays_weather\":448.0,\"num_of_delays_total\":8355.0,\"minutes_delayed_carrier\":116423,\"minutes_delayed_late_aircraft\":104415,\"minutes_delayed_nas\":207467,\"minutes_delayed_security\":297,\"minutes_delayed_weather\":36931,\"minutes_delayed_total\":465533}]",
+    "crumbs": [
+      "Data Cleansing",
+      "Project 2"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Projects/project2.html#question-2",
+    "href": "Cleansing_Projects/project2.html#question-2",
+    "title": "Client Report - Missing values",
+    "section": "QUESTION 2",
+    "text": "QUESTION 2\n\nFilling in missing data For all the “minutes_delayed” columns, fill in any missing values with the median of that column. For the “num_of” columns, fill in missing values with that column’s mean.\n\nhttps://chatgpt.com/share/6ad54b2a-57ac-83e8-8ff0-3390ee7453b1\nI used AI to learn how to select columns with a piece of their name. I also learned how to handle columns that are strings. I only know how to do that kind of work in SQL, not in here. By using AI, I am able to learn it without spending hours looking up how to do it.\n\n\nShow the code\ndf_clean_col = df_clean.with_columns(pl.col(\"^.*minutes_delayed.*$\").fill_null(pl.col(\"^.*minutes_delayed.*$\").median()))\n\ndf_clean_col = df_clean_col.with_columns(pl.col(\"^.*num_of.*$\").fill_null( pl.col(\"^.*num_of.*$\").mean() ))",
+    "crumbs": [
+      "Data Cleansing",
+      "Project 2"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Projects/project2.html#question-3",
+    "href": "Cleansing_Projects/project2.html#question-3",
+    "title": "Client Report - Missing values",
+    "section": "QUESTION 3",
+    "text": "QUESTION 3\n\nDisplay a histogram for num_of_delays_carrier and for minutes_delayed_nas (2 separate histograms in total). Comment on the shape of each one. Also report the mean of each of these columns now that missing values have been filled in.\n\nBoth distributions are right-skewed. minutes_delayed_nas has a more pronounced right tail, which tells us that most of the data we have informs of low delays while a few has very big delays. num_of_delays_carrier is also right-skewed, but less strongly. It has one specific bin with a value above 100, showing that many of the observations are around that number.\nhttps://chatgpt.com/share/6ad54b2a-57ac-83e8-8ff0-3390ee7453b1\nI used AI to improve my grammar on the analysis and to improve how my histograms look by changinng the number of bins.\n\n\nShow the code\nprint(df_clean_col.select(pl.col(\"num_of_delays_carrier\").mean().alias(\"mean of delays by carrier\"),pl.col(\"minutes_delayed_nas\").mean().alias(\"mean of minutes delayed nas\")))\n\n\nshape: (1, 2)\n┌───────────────────────────┬─────────────────────────────┐\n│ mean of delays by carrier ┆ mean of minutes delayed nas │\n│ ---                       ┆ ---                         │\n│ f64                       ┆ f64                         │\n╞═══════════════════════════╪═════════════════════════════╡\n│ 691.294947                ┆ 69682.660173                │\n└───────────────────────────┴─────────────────────────────┘\n\n\n\n\nShow the code\ndelays_carr = ggplot(df_clean_col,aes(x=\"num_of_delays_carrier\")) + geom_histogram(bins = 30) +labs (title = \"Number of Delays by Carrier\")\n\n\ndelays_carr\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\n\n\nShow the code\ndelays_carr2 = ggplot(df_clean_col,aes(x=\"minutes_delayed_nas\")) + geom_histogram(bins = 30) +labs (title = \"Minutes Delayed NAS\")\n\n\ndelays_carr2\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\nSTRETCH SECTION\n\n\nShow the code\ndelay_columns = [\n    \"num_of_delays_carrier\",\n    \"num_of_delays_security\",\n    \"num_of_delays_late_aircraft\"\n]\n\ntotal_flights = df_clean_col.select(\n    pl.col(\"num_of_flights_total\").sum()\n).item()\n\ndelays = (\n    df_clean_col\n    .select(pl.col(delay_columns).sum())\n    .unpivot(\n        on=delay_columns,\n        variable_name=\"reason\",\n        value_name=\"total_delays\"\n    )\n    .with_columns(\n        (pl.col(\"total_delays\") / total_flights)\n        .alias(\"proportion delayed\"),\n\n        pl.col(\"reason\")\n        .str.replace(\"num_of_delays_\", \"\")\n        .alias(\"reason\")\n    )\n    .sort(\"proportion delayed\", descending=True)\n)\n\nprint(delays)\n\n\nshape: (3, 3)\n┌───────────────┬──────────────┬────────────────────┐\n│ reason        ┆ total_delays ┆ proportion delayed │\n│ ---           ┆ ---          ┆ ---                │\n│ str           ┆ f64          ┆ f64                │\n╞═══════════════╪══════════════╪════════════════════╡\n│ late_aircraft ┆ 1.0248e6     ┆ 0.066783           │\n│ carrier       ┆ 638756.53114 ┆ 0.041625           │\n│ security      ┆ 5006.0       ┆ 0.000326           │\n└───────────────┴──────────────┴────────────────────┘\n\n\n\n\nShow the code\nggplot(delays, aes(x=\"reason\", y=\"proportion delayed\")) + geom_bar(stat = \"identity\") + labs (title = \"Proportion of Flights Delayed by Reason\", x = \"Reason\", y = \"Proportion of Total Flights\")\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\nBetween the three reasons for delays we analyzed, late-arriving aircrafts accounts for the largest proportion of total flights, followed by carrier delays. Security delays only account for a very small proportion.\n\n\nShow the code\ndelay_columns = [\n    \"num_of_delays_carrier\",\n    \"num_of_delays_security\",\n    \"num_of_delays_late_aircraft\"\n]\n\nairport_delays = (\n    df_clean_col\n    .group_by(\"airport_code\")\n    .agg(\n        pl.col(\"num_of_flights_total\").sum().alias(\"total_flights\"),\n        pl.col(delay_columns).sum()\n    )\n    .unpivot(\n        index=[\"airport_code\", \"total_flights\"],\n        on=delay_columns,\n        variable_name=\"reason\",\n        value_name=\"total_delays\"\n    )\n    .with_columns(\n        (pl.col(\"total_delays\") / pl.col(\"total_flights\"))\n        .alias(\"proportion_delayed\"),\n\n        pl.col(\"reason\")\n        .str.replace(\"num_of_delays_\", \"\")\n        .alias(\"reason\")\n    )\n    .sort(\n        [\"airport_code\", \"proportion_delayed\"],\n        descending=[False, True]\n    )\n)\n\nprint(airport_delays)\n\n\nshape: (21, 5)\n┌──────────────┬───────────────┬───────────────┬───────────────┬────────────────────┐\n│ airport_code ┆ total_flights ┆ reason        ┆ total_delays  ┆ proportion_delayed │\n│ ---          ┆ ---           ┆ ---           ┆ ---           ┆ ---                │\n│ str          ┆ f64           ┆ str           ┆ f64           ┆ f64                │\n╞══════════════╪═══════════════╪═══════════════╪═══════════════╪════════════════════╡\n│ ATL          ┆ 4.430047e6    ┆ late_aircraft ┆ 235601.746606 ┆ 0.053183           │\n│ ATL          ┆ 4.430047e6    ┆ carrier       ┆ 131831.042303 ┆ 0.029758           │\n│ ATL          ┆ 4.430047e6    ┆ security      ┆ 833.0         ┆ 0.000188           │\n│ DEN          ┆ 2.513974e6    ┆ late_aircraft ┆ 180001.0      ┆ 0.0716             │\n│ DEN          ┆ 2.513974e6    ┆ carrier       ┆ 117032.769683 ┆ 0.046553           │\n│ …            ┆ …             ┆ …             ┆ …             ┆ …                  │\n│ SFO          ┆ 1.630945e6    ┆ carrier       ┆ 86417.0       ┆ 0.052986           │\n│ SFO          ┆ 1.630945e6    ┆ security      ┆ 697.0         ┆ 0.000427           │\n│ SLC          ┆ 1.403384e6    ┆ late_aircraft ┆ 79451.0       ┆ 0.056614           │\n│ SLC          ┆ 1.403384e6    ┆ carrier       ┆ 64224.294947  ┆ 0.045764           │\n│ SLC          ┆ 1.403384e6    ┆ security      ┆ 867.0         ┆ 0.000618           │\n└──────────────┴───────────────┴───────────────┴───────────────┴────────────────────┘\n\n\n\n\nShow the code\nggplot(airport_delays, aes(x=\"airport_code\", y=\"proportion_delayed\", fill=\"reason\")) + geom_bar(stat=\"identity\", position=\"dodge\") + labs(title=\"Proportion of Flights Delayed by Reason\", x=\"Airport\", y=\"Proportion of Total Flights\", fill=\"Reason\")\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\nIn each of the seven airports, late aircraft had the highest proportion of delayed flights . San Diego had the highest proportion of late aircraft at 7.695%, followed by Washington Dulles at 7.61%. Carrier delays were the highest at San Diego, affecting 6.225 of its flights. Security delays are very uncommon with Salt Lake City airport having the highest proportion with only 0.06%",
+    "crumbs": [
+      "Data Cleansing",
+      "Project 2"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Projects/project3.html#question-1",
+    "href": "Cleansing_Projects/project3.html#question-1",
+    "title": "Client Report - Flights: Column Aggregation",
+    "section": "QUESTION 1",
+    "text": "QUESTION 1\nCalculate the sample size (i.e. number of rows in the dataset) for each airport in each year. What do you notice?\nSome airports have fewer than 12 records in some years. For example, ATL has only 9 records in 2010, 2013, and 2008, while other airports have 12. ATL also has 23 records in a year shown as null.\nAI use reflection Link to the original chat:\nhttps://chatgpt.com/share/6acd5423-f260-83e8-af11-d4915bc53a2d\nThe Process How exactly did you use the tool?\nI asked AI why my code was not working and then correctd ’’ for “”\nThe Impact How did using AI impact your learning?\nI used AI to help me know how to sort by sample size. I was having some problems with it, I was using ’’ to define sample size and then tried using “” to mention sample size. It helped me to learn why i could not mix ’’ and “”\n\n\nShow the code\n# Include and execute your code here\nsample_sizes = (df.group_by([\"airport_code\", \"year\"]).len(name = \"sample size\")).sort(\"sample size\")\n\nprint(sample_sizes)\n\n\nshape: (78, 3)\n┌──────────────┬──────┬─────────────┐\n│ airport_code ┆ year ┆ sample size │\n│ ---          ┆ ---  ┆ ---         │\n│ str          ┆ i64  ┆ u32         │\n╞══════════════╪══════╪═════════════╡\n│ ATL          ┆ 2013 ┆ 9           │\n│ ATL          ┆ 2010 ┆ 9           │\n│ ATL          ┆ 2008 ┆ 9           │\n│ ATL          ┆ 2005 ┆ 10          │\n│ ATL          ┆ 2012 ┆ 10          │\n│ …            ┆ …    ┆ …           │\n│ IAD          ┆ 2010 ┆ 12          │\n│ SLC          ┆ 2015 ┆ 12          │\n│ SAN          ┆ 2011 ┆ 12          │\n│ SFO          ┆ 2008 ┆ 12          │\n│ ATL          ┆ null ┆ 23          │\n└──────────────┴──────┴─────────────┘",
+    "crumbs": [
+      "Data Cleansing",
+      "Project 3"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Projects/project3.html#question-2",
+    "href": "Cleansing_Projects/project3.html#question-2",
+    "title": "Client Report - Flights: Column Aggregation",
+    "section": "QUESTION 2",
+    "text": "QUESTION 2\nWhich airport has the worst delays? Describe the metric you chose, and why you chose it to determine the “worst” airport. Your answer should include a summary table that lists (for each airport) the total number of flights, total number of delayed flights, proportion of delayed flights, and average delay time in hours.\nSFO is the worse airport based on proportion of delayed flights. 26% of its flights are delayed. I chose it because it shows how often delays happen. I understand that there are some circumstances out of the control of the airport, but having a quarter of the flights with delays shows the airport has large deficiencies.\nAI use reflection Link to the original chat:\nhttps://chatgpt.com/share/6acd5423-f260-83e8-af11-d4915bc53a2d\nThe Process How exactly did you use the tool?\nI used to learn how to use the .over. I was trying to use group_by, but it was not working. AI helped me with that suggestion.\nThe Impact How did using AI impact your learning?\nIt helped me to learn the function .over. I would have struggled for a long time finding out how to work with group_by without it.\n\n\nShow the code\nworse = df.group_by(\"airport_code\").agg(\npl.col(\"num_of_flights_total\").sum(),\npl.col(\"num_of_delays_total\").sum(),\n(pl.col(\"num_of_delays_total\").sum() / pl.col(\"num_of_flights_total\").sum()).alias(\"proportion of delayed flights\"),\n(pl.col(\"minutes_delayed_total\").sum() / pl.col(\"num_of_delays_total\").sum()/60).alias(\"average hours delayed per delayed flights\")\n).sort(\"proportion of delayed flights\", descending=True)\n\nprint(worse)\n\n\nshape: (7, 5)\n┌──────────────┬─────────────────────┬─────────────────────┬─────────────────┬─────────────────────┐\n│ airport_code ┆ num_of_flights_tota ┆ num_of_delays_total ┆ proportion of   ┆ average hours       │\n│ ---          ┆ l                   ┆ ---                 ┆ delayed flights ┆ delayed per dela…   │\n│ str          ┆ ---                 ┆ i64                 ┆ ---             ┆ ---                 │\n│              ┆ i64                 ┆                     ┆ f64             ┆ f64                 │\n╞══════════════╪═════════════════════╪═════════════════════╪═════════════════╪═════════════════════╡\n│ SFO          ┆ 1630945             ┆ 425604              ┆ 0.260955        ┆ 1.039718            │\n│ ORD          ┆ 3597588             ┆ 830825              ┆ 0.230939        ┆ 1.130525            │\n│ ATL          ┆ 4430047             ┆ 902443              ┆ 0.20371         ┆ 0.996996            │\n│ IAD          ┆ 851571              ┆ 168467              ┆ 0.197831        ┆ 1.017358            │\n│ SAN          ┆ 917862              ┆ 175132              ┆ 0.190804        ┆ 0.78762             │\n│ DEN          ┆ 2513974             ┆ 468519              ┆ 0.186366        ┆ 0.895495            │\n│ SLC          ┆ 1403384             ┆ 205160              ┆ 0.146189        ┆ 0.822396            │\n└──────────────┴─────────────────────┴─────────────────────┴─────────────────┴─────────────────────┘",
+    "crumbs": [
+      "Data Cleansing",
+      "Project 3"
+    ]
+  },
+  {
+    "objectID": "Cleansing_Projects/project3.html#question-3",
+    "href": "Cleansing_Projects/project3.html#question-3",
+    "title": "Client Report - Flights: Column Aggregation",
+    "section": "QUESTION 3",
+    "text": "QUESTION 3\nCreate a barplot showing the proportion of all flights that are delayed at each airport. Describe what you learn from this graph.\nI learned that SFO has the highest proportion of delayed flights, followed by ORD and ATL, while SLC has the lowest. SAN and DEN have similar proportions.\nAI use reflection Link to the original chat: https://chatgpt.com/share/6acd5423-f260-83e8-af11-d4915bc53a2d\nThe Process How exactly did you use the tool?\nI asked ai to get help because my plot was not working. I realized it was because i did not use stat = identity.\nThe Impact How did using AI impact your learning? I learned how to use stat = identity, I have never used it before, and it helped me to make my graph work. Now I know another way to make a barplot.\n\n\nShow the code\n(ggplot(worse, aes(x=\"airport_code\", y = \"proportion of delayed flights\")) + geom_bar(stat = \"identity\")\n)",
+    "crumbs": [
+      "Data Cleansing",
+      "Project 3"
+    ]
+  },
+  {
+    "objectID": "Full_Stack/project1.html#question-1",
+    "href": "Full_Stack/project1.html#question-1",
+    "title": "Client Report - Baseball Database",
+    "section": "QUESTION 1",
+    "text": "QUESTION 1\nUse the provided code above to read in the batting table. Then, with Python Polars manipulate the ‘results’ dataframe to calculate the number of at bats and the batting average for each year a player played. Filter the data frame to only include players with at least 10 at bats that year. Sort the dataframe from highest batting average to lowest, and then by playerid alphabetically. Show the top 5 results in your report.\nNote: A batting average is meant to measure how often a player puts the ball in play and gets to base safely. For this task, use a simplified version of batting average defined as the sum of hits (labeled ‘H’) divided by number of at bats (labeled ‘AB’).\nAfter grouping the players by season and getting their batting averages we can see that Manny Mota had the highest barring average with 0.643 in 1974. The next highest was Maikel Caruso with an average of 0.636 in 2013.\nhttps://chatgpt.com/share/6ad981ad-8894-83e8-ad34-09d65ad9a762\nI used AI to correct my query. I was having problems with parenthesis. It helped me know where my mistake was.\n\n\nShow the code\nq1 =(results.group_by([\"playerID\", \"yearID\"])).agg(pl.col(\"AB\").sum().alias(\"bats\"),pl.col(\"H\").sum().alias(\"hits\")).filter(pl.col(\"bats\") &gt;= 10).with_columns((pl.col(\"hits\")/pl.col(\"bats\")).alias(\"batting average\")).sort([\"batting average\", \"playerID\", \"yearID\"], descending = [True, False, False]\n).head(5)\n\nq1\n\n\n\nshape: (5, 5)\n\n\n\nplayerID\nyearID\nbats\nhits\nbatting average\n\n\nstr\ni64\ni64\ni64\nf64\n\n\n\n\n\"nymanny01\"\n1974\n14\n9\n0.642857\n\n\n\"carsoma01\"\n2013\n11\n7\n0.636364\n\n\n\"altizda01\"\n1910\n10\n6\n0.6\n\n\n\"silvech01\"\n1948\n14\n8\n0.571429\n\n\n\"puccige01\"\n1930\n16\n9\n0.5625",
+    "crumbs": [
+      "Full Stack",
+      "Project 1"
+    ]
+  },
+  {
+    "objectID": "Full_Stack/project1.html#question-2",
+    "href": "Full_Stack/project1.html#question-2",
+    "title": "Client Report - Baseball Database",
+    "section": "QUESTION 2",
+    "text": "QUESTION 2\nUse the provided code above to read in the batting table. Then, with Python Polars manipulate the ‘results’ dataframe to calculate the batting average for each player over their entire career (all years combined). Only include players with at least 100 at bats over their entire career. Sort the dataframe from highest batting average to lowest, and then by playerid alphabetically. Show the top 5 results in your report.\nNote: A batting average is meant to measure how often a player puts the ball in play and gets to base safely. For this task, use a simplified version of batting average defined as the sum of hits (labeled ‘H’) divided by number of at bats (labeled ‘AB’).\nTy Cobb had the highest career batting average in the dataset at 0.3663 with 4189 hits in 11436 bats. The second best one was Ross Barnes with an average of 0.3597. All the players in the top five had way more than 100 careers at bats. https://chatgpt.com/share/6ad981ad-8894-83e8-ad34-09d65ad9a762\nI did not use AI for this question.\n\n\nShow the code\nq2 =(results.group_by([\"playerID\"])).agg(pl.col(\"AB\").sum().alias(\"bats\"),pl.col(\"H\").sum().alias(\"hits\")).filter(pl.col(\"bats\") &gt;= 100).with_columns((pl.col(\"hits\")/pl.col(\"bats\")).alias(\"career batting average\")).sort([\"career batting average\", \"playerID\"], descending = [True, False]\n).head(5)\nq2\n\n\n\nshape: (5, 4)\n\n\n\nplayerID\nbats\nhits\ncareer batting average\n\n\nstr\ni64\ni64\nf64\n\n\n\n\n\"cobbty01\"\n11436\n4189\n0.366299\n\n\n\"barnero01\"\n2391\n860\n0.359682\n\n\n\"hornsro01\"\n8173\n2930\n0.358497\n\n\n\"jacksjo01\"\n4981\n1772\n0.355752\n\n\n\"meyerle01\"\n1443\n513\n0.355509",
+    "crumbs": [
+      "Full Stack",
+      "Project 1"
+    ]
+  },
+  {
+    "objectID": "Full_Stack/project2.html#question-1",
+    "href": "Full_Stack/project2.html#question-1",
+    "title": "Client Report - Joins",
+    "section": "QUESTION 1",
+    "text": "QUESTION 1\nWrite an SQL query that pulls in the the salaries table and the collegeplaying table (and any other tables you might need) and store them in polars dataframes. In Python Polars, combine the dataframes to create a list of baseball players who attended BYU-Idaho. The new table should contain five columns: playerID, schoolID, salary, yearID and teamID associated with each salary.\nAfter creating the table we can see that the player with the highest pay that went to college is the player with the ID “lindsma01” with a pay of 3.4e6m in 2014. The same player has the second highest pay, but in 2012 and under a different team. Most of the data we have is from the same player. BYUI is not a college focused on sports, that must be the reason there are not many players.\nI used AI to fix small errors my code had with parenthesis.\nhttps://chatgpt.com/share/6ae6c38a-40a0-83e8-a655-7e17678a1c0a\n\n\nShow the code\nbyui_player = pl.read_database(\"\"\"\n    SELECT DISTINCT playerID, schoolID\n    FROM CollegePlaying\n    WHERE schoolID = 'idbyuid'\n\"\"\", con)\n\nsalaries = pl.read_database(\"\"\"\n    SELECT playerID, yearID, teamID, salary\n    FROM Salaries\n\"\"\", con)\n\nbyui_sal = (\n    byui_player\n    .join(salaries, on=\"playerID\", how=\"inner\")\n    .select([\"playerID\", \"schoolID\", \"salary\", \"yearID\", \"teamID\"])\n    .sort(\"salary\", descending = True )\n)\n\nbyui_sal\n\n\n\nshape: (15, 5)\n\n\n\nplayerID\nschoolID\nsalary\nyearID\nteamID\n\n\nstr\nstr\nf64\ni64\nstr\n\n\n\n\n\"lindsma01\"\n\"idbyuid\"\n4e6\n2014\n\"CHA\"\n\n\n\"lindsma01\"\n\"idbyuid\"\n3.6e6\n2012\n\"BAL\"\n\n\n\"lindsma01\"\n\"idbyuid\"\n2.8e6\n2011\n\"COL\"\n\n\n\"lindsma01\"\n\"idbyuid\"\n2.3e6\n2013\n\"CHA\"\n\n\n\"lindsma01\"\n\"idbyuid\"\n1.625e6\n2010\n\"HOU\"\n\n\n…\n…\n…\n…\n…\n\n\n\"lindsma01\"\n\"idbyuid\"\n395000.0\n2008\n\"FLO\"\n\n\n\"lindsma01\"\n\"idbyuid\"\n380000.0\n2007\n\"FLO\"\n\n\n\"stephga01\"\n\"idbyuid\"\n215000.0\n1999\n\"SLN\"\n\n\n\"stephga01\"\n\"idbyuid\"\n185000.0\n1998\n\"PHI\"\n\n\n\"stephga01\"\n\"idbyuid\"\n150000.0\n1997\n\"PHI\"",
+    "crumbs": [
+      "Full Stack",
+      "Project 2"
+    ]
+  },
+  {
+    "objectID": "Full_Stack/project2.html#question-2",
+    "href": "Full_Stack/project2.html#question-2",
+    "title": "Client Report - Joins",
+    "section": "QUESTION 2",
+    "text": "QUESTION 2\n\nPick any two baseball teams and compare them using a metric of your choice (average salary, home runs, number of wins, etc). Be creative! Write an SQL query to read in the table(s) you need, then use polars to manipulate the data. Finally, make a graph using Lets-Plot to visualize the comparison. What do you learn?\n\nWe compared the average salary from 2010 to 2016 for Houston and Philadelphia, and found that while Philadelphia originally had higher salaries, but since 2013 they started decreasing while Houston salaries started going up. Right before 2016 they were at the same level, and in 2016 Houston salaries were higher.\nhttps://chatgpt.com/share/6ae6c38a-40a0-83e8-a655-7e17678a1c0a\nI used AI to remind me how to do averages in pollars. I was also having problems because I was not groupong by both yearID and teamID, which was causing problems.\n\n\nShow the code\nsalariesphi = pl.read_database(\"\"\"\n    SELECT playerID, yearID, teamID, salary\n    FROM Salaries\n    WHERE yearID BETWEEN 2010 AND 2020 AND teamID LIKE \"PHI\"\n\"\"\", con)\n\n\nsalarieshou = pl.read_database(\"\"\"\n    SELECT playerID, yearID, teamID, salary\n    FROM Salaries\n    WHERE yearID BETWEEN 2010 AND 2020 AND teamID LIKE \"HOU\"\n\n\"\"\", con)\n\n\n\nave_sal_phi = (\n    salariesphi\n    .group_by(\"yearID\", \"teamID\").agg(pl.col(\"salary\").mean().alias(\"Average Salary\")).sort(\"yearID\", \"teamID\"))\n\nave_sal_hou = (\n    salarieshou\n    .group_by(\"yearID\", \"teamID\").agg(pl.col(\"salary\").mean().alias(\"Average Salary\")).sort(\"yearID\", \"teamID\"))\n\nboth_teams = pl.concat([ave_sal_hou, ave_sal_phi])\n\nggplot(both_teams, aes(x=\"yearID\", y = \"Average Salary\", color = \"teamID\")) + geom_line(size = 1.5)+ geom_point(size = 3)",
+    "crumbs": [
+      "Full Stack",
+      "Project 2"
+    ]
+  },
+  {
+    "objectID": "Machine_Learning/project1.html#question",
+    "href": "Machine_Learning/project1.html#question",
+    "title": "Client Report - Can You Predict That?",
+    "section": "QUESTION",
+    "text": "QUESTION\n\nTake time to get to know your data. Based on some initial exploration, identify 3 variables in the dataset you think will have strong predictive ability for determining if a house was built before 1980. Explain/justify the reasoning behind your guesses (for example with plots).\n\nhttps://chatgpt.com/share/6af147e3-645c-83e8-b0fa-6a0e1235170c\nI used AI to learn how to have “Before 1980” and “after 1980” instead of 1 and 0.\nThe Process How exactly did you use the tool? The Impact How did using AI impact your learning?\n\n\nShow the code\ndf.group_by(\"before1980\").agg(\n    pl.col(\"livearea\").median().alias(\"Median living area\")\n).sort(\"before1980\").with_columns(\n    pl.when(pl.col(\"before1980\") == 1)\n    .then(pl.lit(\"Before 1980\"))\n    .otherwise(pl.lit(\"1980 or later\"))\n    .alias(\"before1980\")\n).rename({\"before1980\": \"Year built\"})\n\n\n\nshape: (2, 2)\n\n\n\nYear built\nMedian living area\n\n\nstr\nf64\n\n\n\n\n\"1980 or later\"\n1712.0\n\n\n\"Before 1980\"\n1118.0\n\n\n\n\n\n\nI chose living area because houses built before 1980 have a median of 1,118 square feet, compared to 1,712 for houses built in 1980 or later. This suggests smaller houses are more likely to be older.\n\n\nShow the code\ndf.group_by(\"before1980\").agg(\npl.col(\"numbaths\").mean().round(2).alias(\"Average bathrooms\")\n).sort(\"before1980\").with_columns(\n pl.when(pl.col(\"before1980\") == 1)\n.then(pl.lit(\"Before 1980\"))\n.otherwise(pl.lit(\"1980 or later\"))\n.alias(\"before1980\")\n).rename({\"before1980\": \"Year built\"})\n\n\n\nshape: (2, 2)\n\n\n\nYear built\nAverage bathrooms\n\n\nstr\nf64\n\n\n\n\n\"1980 or later\"\n2.98\n\n\n\"Before 1980\"\n1.97\n\n\n\n\n\n\nI chose the number of bathrooms because houses built before 1980 average 1.97 bathrooms, compared to 2.98 for houses built in 1980 or later. This suggests houses with fewer bathrooms are likely to be older.\n\n\nShow the code\ndf.group_by(\"before1980\").agg(\n ((pl.col(\"stories\") &gt;= 2).mean() * 100)\n.round(1).alias(\"Two or more floors (%)\")).sort(\"before1980\")\n\n\n\nshape: (2, 2)\n\n\n\nbefore1980\nTwo or more floors (%)\n\n\ni64\nf64\n\n\n\n\n0\n68.0\n\n\n1\n20.3\n\n\n\n\n\n\nI chose the number of floors because 68% of houses built in 1980 or later have two or more stories, compared to only 20.3% of houses built before 1980. This suggests houses with multiple stories are more likely to be newer.\n\nBuild a classification model labeling houses as being built “before 1980” or “during or after 1980”. Your goal is to reach or exceed 90% accuracy. Report your final model choice and any other model parameters you may have tweaked (train-test split ratio, tuning parameters, etc).\n\n\n\nShow the code\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score\n\n\nX = df.drop([\"before1980\", \"yrbuilt\", \"parcel\"]).to_numpy()\ny = df[\"before1980\"].to_numpy()\n\n\nX_train, X_test, y_train, y_test = train_test_split( X, y, test_size=0.25, random_state=2, stratify=y)\n\nDT = DecisionTreeClassifier(random_state=2)\nDT.fit(X_train, y_train)\npred = DT.predict(X_test)\n\nprint(accuracy_score(y_test, pred) * 100, \"%\")\n\n\n90.20771513353115 %\n\n\nI used a Decision Tree classifier with a 75% training and 25% testing split. I set the random seed to 2. The model got a 90.20% accuracy when testing the data.\nI used AI to explain to me what each part of the code does, I copied it from the readings just changing the X and Y we are using.",
+    "crumbs": [
+      "Machine Learning",
+      "Project 1"
+    ]
+  },
+  {
+    "objectID": "Machine_Learning/project2.html#question-1",
+    "href": "Machine_Learning/project2.html#question-1",
+    "title": "Client Report -How good is it, really?",
+    "section": "QUESTION 1",
+    "text": "QUESTION 1\n\nDescribe the quality of your classification model using 2-3 different evaluation metrics. You also need to explain how to define/interpret each of the evaluation metrics you use.\n\nThe report I used to build this uses the accuracy, precision and recall as my evaluation metrics\nMy model correctly classified 90% of all test houses. Of houses predicted as before 1980, 92% actually were built before 1980, and of houses predicted as 1980 or later, 87% actually were. Finally, of houses actually built before 1980, my model correctly identified 92%, and of houses actually built in 1980 or later, it correctly identified 86%.\nI used AI to help me explaining what each part of the output from my code meant.\nhttps://chatgpt.com/share/6af2a1be-3fb4-83e8-8de6-e0a6ec29d25b\n\n\nShow the code\nfrom sklearn import metrics\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score\n\n\nX = df.drop([\"before1980\", \"yrbuilt\", \"parcel\"]).to_numpy()\ny = df[\"before1980\"].to_numpy()\n\n\nX_train, X_test, y_train, y_test = train_test_split( X, y, test_size=0.25, random_state=2, stratify=y)\n\nDT = DecisionTreeClassifier(random_state=2)\nDT.fit(X_train, y_train)\npred = DT.predict(X_test)\n\nprint(metrics.classification_report(y_test, pred))\n\n\n              precision    recall  f1-score   support\n\n           0       0.87      0.86      0.87      2149\n           1       0.92      0.92      0.92      3580\n\n    accuracy                           0.90      5729\n   macro avg       0.90      0.89      0.90      5729\nweighted avg       0.90      0.90      0.90      5729",
+    "crumbs": [
+      "Machine Learning",
+      "Project 2"
+    ]
+  },
+  {
+    "objectID": "Machine_Learning/project2.html#question-2",
+    "href": "Machine_Learning/project2.html#question-2",
+    "title": "Client Report -How good is it, really?",
+    "section": "QUESTION 2",
+    "text": "QUESTION 2\n\nJustify your classification model by discussing the most important features selected by your model. This discussion should include a plot of permutation importance values for the most important features. Were there any features you thought would be importance but weren’t?\n\nI predicted that livearea, numbaths and stories would be important. They are on the top 10m so my intuition was not far from the truth.\nAI helped me get examples because I was very lost, and I kind of still am. It helped me to learn how to ge the importance section of my code, as I did not know how to create a table to put my values in.\n\n\nShow the code\nfrom sklearn.inspection import permutation_importance\nfrom lets_plot import *\nLetsPlot.setup_html(isolated_frame=True)\n\nresult = permutation_importance(\n DT, X_test, y_test\n\n)\n\nimportance = pl.DataFrame({\n\"feature\": df.drop([\"before1980\", \"yrbuilt\", \"parcel\"]).columns,\n\"importance\": result.importances_mean\n}).sort(\"importance\", descending=True)\n\nggplot(importance.head(10).to_pandas(), aes(x=\"feature\", y=\"importance\")) + geom_bar(stat=\"identity\")",
+    "crumbs": [
+      "Machine Learning",
+      "Project 2"
+    ]
+  },
+  {
+    "objectID": "Machine_Learning/project2.html#question-3",
+    "href": "Machine_Learning/project2.html#question-3",
+    "title": "Client Report -How good is it, really?",
+    "section": "QUESTION 3",
+    "text": "QUESTION 3\n\nFor the 3 most important features, explain their relationship to the target variable. Use a plot to illustrate the relationship. (3 plots minimum)\n\nI used AI to help me fix the code for basement. Basement column has more values than 1 and 0, which was causing problems for me at first. I also used AI to remind me how to use ggplot to graph a plot.\n\n\nShow the code\nsum = df.group_by(\"arcstyle_ONE-STORY\").agg((pl.col(\"before1980\").mean()*100).alias(\"percent_before1980\"))\n()\nggplot(sum.to_pandas(), aes(x=\"arcstyle_ONE-STORY\", y=\"percent_before1980\")) + geom_bar(stat=\"identity\")\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\nApproximately 93% of houses with only one floor were built before 1980, compared with 43% of houses built with more floors. Older houses tend to have only one floor.\n\n\nShow the code\nsumm = df.group_by(\"gartype_Att\").agg((pl.col(\"before1980\").mean()*100).alias(\"percent_before1980\"))\n()\nggplot(summ.to_pandas(), aes(x=\"gartype_Att\", y=\"percent_before1980\")) + geom_bar(stat=\"identity\")\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\n75% of houses before 1980 did not have a garage, which help us know that houses with garages are newer.\n\n\nShow the code\nsumma = df.with_columns(pl.when(pl.col(\"basement\") &gt; 0).then(pl.lit(\"Has basement\")).otherwise(pl.lit(\"No basement\")).alias(\"basement_group\")).group_by(\"basement_group\").agg((pl.col(\"before1980\").mean() * 100).alias(\"percentage_before1980\"))\n\nggplot(summa.to_pandas(), aes(x=\"basement_group\", y=\"percentage_before1980\")) + geom_bar(stat=\"identity\")\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\nApproximately 65% of houses built before 1980 were built with a basement, which suggests that older houses tend to have a basement. This one is odd because the difference is not big at all compared to houses without a basement.",
+    "crumbs": [
+      "Machine Learning",
+      "Project 2"
+    ]
+  },
+  {
+    "objectID": "Machine_Learning/project3.html#question-1",
+    "href": "Machine_Learning/project3.html#question-1",
+    "title": "Client Report - Show me!",
+    "section": "QUESTION 1",
+    "text": "QUESTION 1\n\nRepeat the classification exercise using 2 different algorithms/models. Explain the differences between the 3 models (your original one, and the 2 new ones for this task).\n\nThe decision tree predicts by doing a series of yes-no questions about its features. Each home follows a path through the tree.\nThe random forest builds tons of decisions trees using samples of homes. It averages the probabilities and uses those numbers to make predictions.\nThe logistic regression model assigns a weight to each housing feature and combines those weights with the home characteristics to determine the probability a house was built after or before 1980.\nI used AI to correct for syntax mistakes and to get explanations of the code. I copied and pasted some of it from the assigned readings and changed X and Y values, which made it a bit confusing at first.\nhttps://chatgpt.com/share/6af5f3a2-2968-83e8-bc26-6272017aebbd\nPrevious model\n\n\nShow the code\nfrom sklearn import metrics\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score\n\n\nX = df.drop([\"before1980\", \"yrbuilt\", \"parcel\"]).to_numpy()\ny = df[\"before1980\"].to_numpy()\n\n\nX_train, X_test, y_train, y_test = train_test_split( X, y, test_size=0.25, random_state=2, stratify=y)\n\nDT = DecisionTreeClassifier(random_state=2)\nDT.fit(X_train, y_train)\npred = DT.predict(X_test)\n\n\nModel Original 2\n\n\nShow the code\nfrom sklearn.ensemble import RandomForestClassifier\n\nforest = RandomForestClassifier(n_estimators=100, max_depth=5, random_state=42)\nforest.fit(X_train, y_train)\n\ny_pred_forest = forest.predict(X_test)\nprint(metrics.classification_report(y_test, y_pred_forest))\n\n\n              precision    recall  f1-score   support\n\n           0       0.86      0.80      0.83      2149\n           1       0.88      0.92      0.90      3580\n\n    accuracy                           0.87      5729\n   macro avg       0.87      0.86      0.86      5729\nweighted avg       0.87      0.87      0.87      5729\n\n\n\nModel Original 3\n\n\nShow the code\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler \n\nlogit = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))\nlogit.fit(X_train, y_train)\n\ny_pred_log = logit.predict(X_test)\nprint(metrics.classification_report(y_test, y_pred_log))\n\n\n              precision    recall  f1-score   support\n\n           0       0.83      0.79      0.81      2149\n           1       0.88      0.91      0.89      3580\n\n    accuracy                           0.86      5729\n   macro avg       0.86      0.85      0.85      5729\nweighted avg       0.86      0.86      0.86      5729",
+    "crumbs": [
+      "Machine Learning",
+      "Project 3"
+    ]
+  },
+  {
+    "objectID": "Machine_Learning/project3.html#question-2",
+    "href": "Machine_Learning/project3.html#question-2",
+    "title": "Client Report - Show me!",
+    "section": "QUESTION 2",
+    "text": "QUESTION 2\n\nFor each model (your original one, and the 2 new ones for this task), display the classification report and the permutation importances for the most important features. Discuss which model you would recommend to the Client and why.\n\nhttps://chatgpt.com/share/6af5f3a2-2968-83e8-bc26-6272017aebbd\nI used AI to find sources on how to do what I am asked to do on this question. It also helped me realize that I just have to change a couple words to get my code working for a different model.\nDecision Tree\n\n\nShow the code\nfrom sklearn.inspection import permutation_importance\n\nfeatures = df.drop([\"before1980\", \"yrbuilt\", \"parcel\"]).columns\n\nprint(metrics.classification_report(y_test, pred, digits=3))\n\ntree_scores = permutation_importance(\nDT, X_test, y_test, scoring=\"f1\", n_repeats=5, random_state=42)\n\ntree_table = pl.DataFrame({\"feature\": features,\n\"mean_f1_drop\": tree_scores.importances_mean})\n\nprint(tree_table.sort(\"mean_f1_drop\", descending = True).head(5))\n\n\n              precision    recall  f1-score   support\n\n           0      0.873     0.864     0.869      2149\n           1      0.919     0.925     0.922      3580\n\n    accuracy                          0.902      5729\n   macro avg      0.896     0.894     0.895      5729\nweighted avg      0.902     0.902     0.902      5729\n\nshape: (5, 2)\n┌────────────────────┬──────────────┐\n│ feature            ┆ mean_f1_drop │\n│ ---                ┆ ---          │\n│ str                ┆ f64          │\n╞════════════════════╪══════════════╡\n│ arcstyle_ONE-STORY ┆ 0.081927     │\n│ gartype_Att        ┆ 0.068389     │\n│ basement           ┆ 0.05485      │\n│ livearea           ┆ 0.049827     │\n│ quality_C          ┆ 0.048208     │\n└────────────────────┴──────────────┘\n\n\nRandom Forest\n\n\nShow the code\nprint(metrics.classification_report(y_test, y_pred_forest, digits=3))\n\nforest_scores = permutation_importance(\nforest, X_test, y_test, scoring=\"f1\", n_repeats=5, random_state=42)\n\nforest_table = pl.DataFrame({\"feature\": features,\n\"mean_f1_drop\": forest_scores.importances_mean})\n\nprint(forest_table.sort(\"mean_f1_drop\", descending = True).head(5))\n\n\n              precision    recall  f1-score   support\n\n           0      0.860     0.796     0.826      2149\n           1      0.883     0.922     0.902      3580\n\n    accuracy                          0.875      5729\n   macro avg      0.871     0.859     0.864      5729\nweighted avg      0.874     0.875     0.874      5729\n\nshape: (5, 2)\n┌────────────────────┬──────────────┐\n│ feature            ┆ mean_f1_drop │\n│ ---                ┆ ---          │\n│ str                ┆ f64          │\n╞════════════════════╪══════════════╡\n│ arcstyle_ONE-STORY ┆ 0.015667     │\n│ gartype_Att        ┆ 0.011008     │\n│ quality_C          ┆ 0.009191     │\n│ abstrprd           ┆ 0.007865     │\n│ stories            ┆ 0.005417     │\n└────────────────────┴──────────────┘\n\n\nLogistic Regression\n\n\nShow the code\nprint(metrics.classification_report(y_test, y_pred_forest, digits=3))\n\nlogit_scores = permutation_importance(\nlogit, X_test, y_test, scoring=\"f1\", n_repeats=5, random_state=42)\n\nlogit_table = pl.DataFrame({\"feature\": features,\n\"mean_f1_drop\": logit_scores.importances_mean})\n\nprint(logit_table.sort(\"mean_f1_drop\", descending = True).head(5))\n\n\n              precision    recall  f1-score   support\n\n           0      0.860     0.796     0.826      2149\n           1      0.883     0.922     0.902      3580\n\n    accuracy                          0.875      5729\n   macro avg      0.871     0.859     0.864      5729\nweighted avg      0.874     0.875     0.874      5729\n\nshape: (5, 2)\n┌──────────────────────┬──────────────┐\n│ feature              ┆ mean_f1_drop │\n│ ---                  ┆ ---          │\n│ str                  ┆ f64          │\n╞══════════════════════╪══════════════╡\n│ numbaths             ┆ 0.068746     │\n│ finbsmnt             ┆ 0.019322     │\n│ gartype_Att          ┆ 0.019176     │\n│ arcstyle_ONE-STORY   ┆ 0.016133     │\n│ arcstyle_MIDDLE UNIT ┆ 0.014688     │\n└──────────────────────┴──────────────┘\n\n\nFor my client I would reccomend the decision tree. This model has been the one who has been the most accurate.\nBoth the decision tree and the random forest define arcstyle_ONE-STORY as the most important feature to decide whether a house has been built after or before 1980, and gartype_Att is the second most important one.",
+    "crumbs": [
+      "Machine Learning",
+      "Project 3"
+    ]
+  },
+  {
+    "objectID": "Story_Telling/project1.html#executive-summary",
+    "href": "Story_Telling/project1.html#executive-summary",
+    "title": "Client Report - Star Wars for Dummies",
+    "section": "Executive Summary",
+    "text": "Executive Summary\nI used Star Wars survey data to predict if someone’s household income is $50,000 or more per year. I cleaned the data and focused on people who had seen at least one Star Wars movie. I used the survey data to train a random forest model. The model correctly predicted the income group for 67% of the test data.\nStretch: I have not yet completed the stretch task.",
+    "crumbs": [
+      "Story Telling",
+      "Project 1"
+    ]
+  },
+  {
+    "objectID": "Story_Telling/project1.html#methods",
+    "href": "Story_Telling/project1.html#methods",
+    "title": "Client Report - Star Wars for Dummies",
+    "section": "Methods",
+    "text": "Methods\nhttps://chatgpt.com/share/6b136a82-d120-83e8-86bf-17ec6d70c71e\nI used AI to correct for different syntax mistakes I had in the process of working though the assignment. I used AI to help me go over Regex syntax to be able to complete every requirement, to learn why I need .str.strip_chars().replace_strict to replace data and to know what I need to import to do the Random Forest Classifier.\nI cleaned and combined the column headers and kept the people who had seen at least one Star Wars movie. I extracted names and domains from emails, then removed names, email addresses, and IDs. I kept the email domains as a categorical value.\nI converted age and income groups into approximate numbers, education into levels from 1–5, and character ratings into scores from 1–5. I converted the remaining categories into 0/1 columns so the model could use them.\nI treated “Unfamiliar” ratings as missing and removed rows with missing income.\nI created income_50k to identify incomes of at least $50,000 and removed the original income from the predictors to avoid giving the model the answer. I used 80% of the data for training and 20% for testing, then trained a random forest with 200 trees.\nIn the following two graphs you can see the recreation of the graphs found in the Star Wars document:\n\n\nShow the code\nsix = df.filter(pl.all_horizontal(pl.col(\"^seen_Episode_.*$\").is_not_null()))\n\nbest = { \"movie\": [\"Phantom Menace\", \"Attack of the Clones\", \"Revenge of the Sith\", \"A New Hope\", \"Empire Strikes Back\", \"Return of the Jedi\"],  \"percent\": [ 100 * (six[f\"rank_Episode_{e}\"] == 1).sum() / six.height for e in [\"I\", \"II\", \"III\", \"IV\", \"V\", \"VI\"] ]}\n\nggplot(best, aes(\"movie\", \"percent\")) + geom_bar(stat=\"identity\") + coord_flip() + labs(title=\"What's the Best Star Wars Movie?\", x=\"\", y=\"Percent\")\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\n\n\nShow the code\nshot = df[\"who_shot_first\"].drop_nulls().value_counts()\nshot = shot.with_columns((100 * pl.col(\"count\") / pl.col(\"count\").sum()).alias(\"percent\"))\n(ggplot(shot.to_dict(as_series=False), aes(x=\"who_shot_first\", y=\"percent\"))+ geom_bar(stat=\"identity\")+ coord_flip())\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\n\n\nShow the code\ndf = pl.read_csv(data_url, skip_rows = 12, has_header = False, new_columns = new_names)\n\n\n\n\nShow the code\ndot = r\"^([A-Za-z]+)\\.([A-Za-z]+)@\"\nunderscore = r\"^([A-Za-z]+)_([A-Za-z]+)@\"\nnumber = r\"^([A-Za-z]+)[0-9]+([A-Za-z]+)@\"\ndf = df.with_columns(\n    pl.coalesce(\n        pl.col(\"email\").str.extract(dot, 1),\n        pl.col(\"email\").str.extract(underscore, 2),\n        pl.col(\"email\").str.extract(number, 2),\n    ).alias(\"first_name\"),\n\n    pl.coalesce(\n        pl.col(\"email\").str.extract(dot, 2),\n        pl.col(\"email\").str.extract(underscore, 1),\n        pl.col(\"email\").str.extract(number, 1),\n    ).alias(\"last_name\"),\n\n    pl.col(\"email\")\n      .str.extract(r\"@([^@\\s]+)\\s*$\", 1)\n      .str.to_lowercase()\n      .alias(\"email_domain\")\n      \n)\ndf.select([\"first_name\", \"last_name\", \"email_domain\"]).head(5)\n\n\n\nshape: (5, 3)\n\n\n\nfirst_name\nlast_name\nemail_domain\n\n\nstr\nstr\nstr\n\n\n\n\n\"atticus\"\n\"kensington\"\n\"gmail\"\n\n\n\"amelia\"\n\"barrett\"\n\"yahoo\"\n\n\n\"jack\"\n\"carrington\"\n\"myorg\"\n\n\n\"emma\"\n\"miller\"\n\"gmail\"\n\n\n\"brielle\"\n\"ironwood\"\n\"gmail\"\n\n\n\n\n\n\n\n\nShow the code\ndomains = df[\"email_domain\"].value_counts(sort=True)\n\ndomains = domains.with_columns((pl.col(\"count\") / pl.col(\"count\").sum() * 100) .round(2).alias(\"percentage\"))\n\ndomains\n\n\n\nshape: (3, 3)\n\n\n\nemail_domain\ncount\npercentage\n\n\nstr\nu32\nf64\n\n\n\n\n\"gmail\"\n707\n59.61\n\n\n\"myorg\"\n286\n24.11\n\n\n\"yahoo\"\n193\n16.27\n\n\n\n\n\n\n\n\nShow the code\nseen = df.filter(pl.any_horizontal(pl.col(\"^seen_Episode_.*$\").is_not_null()))\n\n\n\n\nShow the code\nseen = seen.with_columns(pl.col(\"age\").str.strip_chars().replace_strict({\"18-29\":23.5,\"30-44\":37, \"45-60\":52.5, \"&gt; 60\": 65}).alias(\"age_n\")).drop(\"age\")\n\n\n\n\nShow the code\nseen = seen.with_columns(pl.col(\"education\").str.strip_chars().replace_strict({\"Less than high school degree\":1, \"High school degree\":2, \"Some college or Associate degree\":3, \"Bachelor degree\":4, \"Graduate degree\":5}).alias(\"education_n\")).drop(\"education\")\n\n\n\n\nShow the code\nseen = seen.with_columns(pl.col(\"household_income\").str.strip_chars().replace_strict({\"$0 - $24,999\":12500, \"$25,000 - $49,999\":37500, \"$50,000 - $99,999\":75000, \"$100,000 - $149,999\":125000, \"$150,000+\":175000}).alias(\"income_n\")).drop(\"household_income\")\n\n\n\n\nShow the code\n##for column in seen.columns:\n ##   if column.startswith(\"fav_\"):\n ##       print(column, seen[column].unique().to_list())\n\n\n\n\nShow the code\nratings = {\"Very unfavorably\":1, \"Somewhat unfavorably\":2, \"Neither favorably nor unfavorably (neutral)\":3, \"Somewhat favorably\":4, \"Very favorably\":5, \"Unfamiliar (N/A)\":None}\n\nseen = seen.with_columns( pl.col(\"^fav_.*$\").replace_strict(ratings)\n)\n\n\n\n\nShow the code\nseen = seen.drop(\"respondentid\", \"first_name\", \"last_name\", \"email\")\n\nseen = seen.to_dummies(cs.all() - cs.numeric())\n\n\n\n\nShow the code\nseen = seen.with_columns ((pl.col(\"income_n\")&gt;= 50000).alias(\"income_50k\"))\n\nseen.select([\"age_n\", \"education_n\",  \"income_n\", \"fav_Han_Solo\", \"fav_Luke_Skywalker\", \"income_50k\"]).head(5)\n\n\n\nshape: (5, 6)\n\n\n\nage_n\neducation_n\nincome_n\nfav_Han_Solo\nfav_Luke_Skywalker\nincome_50k\n\n\nf64\ni64\ni64\ni64\ni64\nbool\n\n\n\n\n23.5\n2\nnull\n5\n5\nnull\n\n\n23.5\n2\n12500\n4\n4\nfalse\n\n\n23.5\n3\n125000\n5\n5\ntrue\n\n\n23.5\n3\n125000\n5\n4\ntrue\n\n\n23.5\n4\n37500\n5\n5\nfalse",
+    "crumbs": [
+      "Story Telling",
+      "Project 1"
+    ]
+  },
+  {
+    "objectID": "Story_Telling/project1.html#results",
+    "href": "Story_Telling/project1.html#results",
+    "title": "Client Report - Star Wars for Dummies",
+    "section": "Results",
+    "text": "Results\n\n\nShow the code\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.metrics import accuracy_score\n\ndata = seen.drop_nulls(\"income_50k\")\nX = data.drop(\"income_n\", \"income_50k\").to_numpy()\ny = data[\"income_50k\"].to_numpy()\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)\nmodel = RandomForestClassifier(n_estimators=200, random_state=42)\nmodel.fit(X_train, y_train)\nprint(f\"Accuracy: {model.score(X_test, y_test)}\")\n\n\nAccuracy: 0.674074074074074\n\n\nMy random forest model correctly predicted 67% of the test data\n\n\nShow the code\nfrom sklearn.metrics import classification_report\npredictions = model.predict(X_test)\n\nprint(classification_report(y_test, predictions, labels=[False, True],\ntarget_names=[\"Below $50,000\", \"$50,000 or +\"]))\n\n\n               precision    recall  f1-score   support\n\nBelow $50,000       0.60      0.31      0.41        49\n $50,000 or +       0.69      0.88      0.78        86\n\n     accuracy                           0.67       135\n    macro avg       0.65      0.59      0.59       135\n weighted avg       0.66      0.67      0.64       135\n\n\n\n\n\nShow the code\nimportance = pl.DataFrame({\"feature\": data.drop(\"income_n\", \"income_50k\").columns,\"importance\": model.feature_importances_})\n\nimportance = importance.sort(\"importance\", descending=True).head(10)\n\n( ggplot(importance.to_dict(as_series=False), aes(\"feature\",\"importance\"))+ geom_bar(stat=\"identity\")+ coord_flip())\n\n\n\n   \n       \n       \n       \n   \n   \n          \n   \n   \n\n\n\nThe model has a higher recall for people with an income above $50,000, and the most important features of the model to make predictions were age and education.",
+    "crumbs": [
+      "Story Telling",
+      "Project 1"
+    ]
+  },
+  {
+    "objectID": "resume.html#experience",
+    "href": "resume.html#experience",
+    "title": "Luis Barranca",
+    "section": "Experience",
+    "text": "Experience\n\nData Analyst\nBrigham Young University–Idaho, Rexburg, Idaho\nOctober 2025 – Present\n\nUse SQL and Power BI to analyze 20+ datasets and produce reports for 5+ departments making academic and operational decisions.\nPresent findings to 5+ department heads and clients and revise reports based on their feedback.\n\n\n\nFuel Supply and Distribution Intern\nMaverik Inc., Salt Lake City, Utah\nJune 2026 – August 2026\n\nBuilt an Excel dashboard that compared supply and demand across 40+ fuel supply groups and 800+ stores to help planners identify allocation risks.\nUsed SQL to compare monthly purchases with committed volumes across 194 active fuel supply contracts. Flagged underused agreements and missing volume data for supplier review.\nCreated 7+ DAX measures in Power BI to forecast demand and compare year-over-year trends across stores, products, and supply groups.\n\n\n\nCall Center Representative\nBrigham Young University–Idaho, Rexburg, Idaho\nJanuary 2024 – October 2025\n\nHelped 25+ clients daily, resolved service issues, and maintained a 90% satisfaction rate.\nDocumented 1,000+ customer interactions and tracked recurring issues to identify opportunities for service improvements."
+  },
+  {
+    "objectID": "resume.html#selected-projects",
+    "href": "resume.html#selected-projects",
+    "title": "Luis Barranca",
+    "section": "Selected Projects",
+    "text": "Selected Projects\nGrowBuddy · SQL\nDesigned a 10-table relational database linking crop production, inventory, and distribution records for supply chain tracking and operational reporting.\nMutual Fund Analysis · Power BI\nBuilt dashboards to compare risk and performance across 10,000+ financial instruments.\nNAFTA Trade Impact Analysis · R\nUsed multiple regression to examine the relationship between NAFTA and U.S. export growth across 20 years of industry data."
+  },
+  {
+    "objectID": "resume.html#skills",
+    "href": "resume.html#skills",
+    "title": "Luis Barranca",
+    "section": "Skills",
+    "text": "Skills\nTechnical tools\nExcel, SQL, Power BI, DAX, Python, R, Tableau, VBA\nAnalytics\nStatistical modeling, regression analysis, data visualization, forecasting, process improvement\nRelevant coursework\nBusiness Analytics, Data Science Programming, Applied Linear Regression, Econometrics, Intermediate Statistics"
   }
 ]

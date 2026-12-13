@@ -1,7 +1,7 @@
 ---
-title: "Client Report - [Insert Project Title]"
-subtitle: "Course DS 250"
-author: "[STUDENT NAME]"
+title: "Client Report - Show me!"
+subtitle: "Unit 4 Task 3"
+author: "Luis Barranca"
 format:
   html:
     self-contained: true
@@ -25,4 +25,157 @@ execute:
     
 ---
 
-### Paste in a template
+```{python}
+import polars as pl
+import numpy as np
+from lets_plot import *
+from sklearn.model_selection import train_test_split
+from sklearn import metrics
+# add the additional libraries you need to import for ML here
+
+LetsPlot.setup_html(isolated_frame=True)
+```
+
+
+```{python}
+import polars as pl
+
+url = "https://raw.githubusercontent.com/byuidatascience/data4dwellings/master/data-raw/dwellings_ml/dwellings_ml.csv"
+
+df = pl.read_csv(url)
+```
+
+## QUESTION 1
+
+1. __Repeat the classification exercise using 2 different algorithms/models. Explain the differences between the 3 models__ (your original one, and the 2 new ones for this task).
+
+The decision tree predicts by doing a series of yes-no questions about its features. Each home follows a path through the tree. 
+
+The random forest builds tons of decisions trees using samples of homes. It averages the probabilities and uses those numbers to make predictions. 
+
+The logistic regression model assigns a weight to each housing feature and combines those weights with the home characteristics to determine the probability a house was built after or before 1980.
+
+I used AI to correct for syntax mistakes and to get explanations of the code. I copied and pasted some of it from the assigned readings and changed X and Y values, which made it a bit confusing at first. 
+
+
+https://chatgpt.com/share/6af5f3a2-2968-83e8-bc26-6272017aebbd
+
+
+
+Previous model 
+
+```{python}
+
+
+from sklearn import metrics
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+
+X = df.drop(["before1980", "yrbuilt", "parcel"]).to_numpy()
+y = df["before1980"].to_numpy()
+
+
+X_train, X_test, y_train, y_test = train_test_split( X, y, test_size=0.25, random_state=2, stratify=y)
+
+DT = DecisionTreeClassifier(random_state=2)
+DT.fit(X_train, y_train)
+pred = DT.predict(X_test)
+
+```
+
+Model Original 2 
+
+```{python}
+from sklearn.ensemble import RandomForestClassifier
+
+forest = RandomForestClassifier(n_estimators=100, max_depth=5, random_state=42)
+forest.fit(X_train, y_train)
+
+y_pred_forest = forest.predict(X_test)
+print(metrics.classification_report(y_test, y_pred_forest))
+```
+
+Model Original 3 
+
+```{python}
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler 
+
+logit = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
+logit.fit(X_train, y_train)
+
+y_pred_log = logit.predict(X_test)
+print(metrics.classification_report(y_test, y_pred_log))
+
+
+```
+
+
+## QUESTION 2
+
+1. For each model (your original one, and the 2 new ones for this task), display the classification report and the permutation importances for the most important features.  Discuss which model you would recommend to the Client and why.
+
+https://chatgpt.com/share/6af5f3a2-2968-83e8-bc26-6272017aebbd
+
+I used AI to find sources on how to do what I am asked to do on this question. It also helped me realize that I just have to change a couple words to get my code working for a different model.
+
+
+Decision Tree
+```{python}
+from sklearn.inspection import permutation_importance
+
+features = df.drop(["before1980", "yrbuilt", "parcel"]).columns
+
+print(metrics.classification_report(y_test, pred, digits=3))
+
+tree_scores = permutation_importance(
+DT, X_test, y_test, scoring="f1", n_repeats=5, random_state=42)
+
+tree_table = pl.DataFrame({"feature": features,
+"mean_f1_drop": tree_scores.importances_mean})
+
+print(tree_table.sort("mean_f1_drop", descending = True).head(5))
+
+```
+
+Random Forest
+```{python}
+
+print(metrics.classification_report(y_test, y_pred_forest, digits=3))
+
+forest_scores = permutation_importance(
+forest, X_test, y_test, scoring="f1", n_repeats=5, random_state=42)
+
+forest_table = pl.DataFrame({"feature": features,
+"mean_f1_drop": forest_scores.importances_mean})
+
+print(forest_table.sort("mean_f1_drop", descending = True).head(5))
+```
+
+
+Logistic Regression 
+
+
+```{python}
+print(metrics.classification_report(y_test, y_pred_forest, digits=3))
+
+logit_scores = permutation_importance(
+logit, X_test, y_test, scoring="f1", n_repeats=5, random_state=42)
+
+logit_table = pl.DataFrame({"feature": features,
+"mean_f1_drop": logit_scores.importances_mean})
+
+print(logit_table.sort("mean_f1_drop", descending = True).head(5))
+```
+
+For my client I would reccomend the decision tree. This model has been the one who has been the most accurate.
+
+Both the decision tree and the random forest define arcstyle_ONE-STORY as the most important feature to decide whether a house has been built after or before 1980, and gartype_Att is the second most important one. 
+
+
+
+
+

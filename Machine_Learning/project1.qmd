@@ -1,7 +1,7 @@
 ---
-title: "Client Report - [Insert Project Title]"
-subtitle: "Course DS 250"
-author: "[STUDENT NAME]"
+title: "Client Report - Can You Predict That?"
+subtitle: "Unit 4 Task 1"
+author: "[Luis Barranca ]"
 format:
   html:
     self-contained: true
@@ -25,4 +25,107 @@ execute:
     
 ---
 
-### Paste in a template
+```{python}
+import polars as pl
+import numpy as np
+from lets_plot import *
+from sklearn.model_selection import train_test_split
+from sklearn import metrics
+# add the additional libraries you need to import for ML here
+
+LetsPlot.setup_html(isolated_frame=True)
+
+```
+
+
+```{python}
+# import your data here using polars and the URL
+import polars as pl
+
+url = "https://raw.githubusercontent.com/byuidatascience/data4dwellings/master/data-raw/dwellings_ml/dwellings_ml.csv"
+
+df = pl.read_csv(url)
+```
+
+## QUESTION
+
+1. __Take time to get to know your data.__ Based on some initial exploration, identify 3 variables in the dataset you think will have strong predictive ability for determining if a house was built before 1980. Explain/justify the reasoning behind your guesses (for example with plots).
+
+
+
+https://chatgpt.com/share/6af147e3-645c-83e8-b0fa-6a0e1235170c
+ 
+I used AI to learn how to have "Before 1980" and "after 1980" instead of 1 and 0.
+
+
+**The Process** How exactly did you use the tool?
+**The Impact**  How did using AI impact your learning?
+
+```{python}
+
+df.group_by("before1980").agg(
+    pl.col("livearea").median().alias("Median living area")
+).sort("before1980").with_columns(
+    pl.when(pl.col("before1980") == 1)
+    .then(pl.lit("Before 1980"))
+    .otherwise(pl.lit("1980 or later"))
+    .alias("before1980")
+).rename({"before1980": "Year built"})
+
+```
+
+I chose living area because houses built before 1980 have a median of 1,118 square feet, compared to 1,712 for houses built in 1980 or later. This suggests smaller houses are more likely to be older.
+
+```{python}
+df.group_by("before1980").agg(
+pl.col("numbaths").mean().round(2).alias("Average bathrooms")
+).sort("before1980").with_columns(
+ pl.when(pl.col("before1980") == 1)
+.then(pl.lit("Before 1980"))
+.otherwise(pl.lit("1980 or later"))
+.alias("before1980")
+).rename({"before1980": "Year built"})
+```
+
+I chose the number of bathrooms because houses built before 1980 average 1.97 bathrooms, compared to 2.98 for houses built in 1980 or later. This suggests houses with fewer bathrooms are likely to be older.
+
+```{python}
+df.group_by("before1980").agg(
+ ((pl.col("stories") >= 2).mean() * 100)
+.round(1).alias("Two or more floors (%)")).sort("before1980")
+
+
+```
+
+
+I chose the number of floors because 68% of houses built in 1980 or later have two or more stories, compared to only 20.3% of houses built before 1980. This suggests houses with multiple stories are more likely to be newer.
+
+1. __Build a classification model labeling houses as being built “before 1980” or “during or after 1980”.__ Your goal is to reach or exceed 90% accuracy. Report your final model choice and any other model parameters you may have tweaked (train-test split ratio, tuning parameters, etc).  
+
+
+```{python}
+
+ 
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+
+X = df.drop(["before1980", "yrbuilt", "parcel"]).to_numpy()
+y = df["before1980"].to_numpy()
+
+
+X_train, X_test, y_train, y_test = train_test_split( X, y, test_size=0.25, random_state=2, stratify=y)
+
+DT = DecisionTreeClassifier(random_state=2)
+DT.fit(X_train, y_train)
+pred = DT.predict(X_test)
+
+print(accuracy_score(y_test, pred) * 100, "%")
+
+
+```
+
+I used a Decision Tree classifier with a 75% training and 25% testing split. I set the random seed to 2. The model got a 90.20% accuracy when testing the data.
+
+I used AI to explain to me what each part of the code does, I copied it from the readings just changing the X and Y we are using.

@@ -1,7 +1,7 @@
 ---
-title: "Client Report - [Insert Project Title]"
-subtitle: "Course DS 250"
-author: "[STUDENT NAME]"
+title: "Client Report - Star Wars for Dummies"
+subtitle: "Unit 5 Task 3"
+author: "Luis Barranca"
 format:
   html:
     self-contained: true
@@ -25,4 +25,266 @@ execute:
     
 ---
 
-### Paste in a template
+```{python}
+
+import polars as pl 
+import numpy as np
+from lets_plot import *
+import polars.selectors as cs
+# add the additional libraries you need to import for ML here
+
+
+LetsPlot.setup_html(isolated_frame=True)
+
+data_url = "https://byuidatascience.github.io/DS250-Course-Polars/Data/StarWars_with_emails.csv"
+
+```
+
+<!-- The first 10 rows are not part of the datset we need.
+  
+The columns headers are split across two rows. We need to clean and simplify the column headers-->
+
+```{python}
+# Read in and tidy up the first row
+a = pl.Series(pl.read_csv(data_url, skip_rows = 10, n_rows=1, has_header=False, encoding = 'utf8-lossy').row(0))
+# Note the non-aschii character in the column "Do you consider yourself to be a fan of the Expanded Universe". (column AF if you open it in Excel). 
+
+# BTW: Detecting what it is and where can be difficult
+
+# Lossy means that invalid utf8 values are replaced with � characters. When using other encodings than utf8 or utf8-lossy, the input is first decoded in memory with python. Defaults to utf8...ignore_errors = True does not replace the non-utf8 character with a blank space like you would hope
+
+a[2] = "seen_any" #simply overwrite the value at index 2
+
+# Rather than changing each column header manually,
+# here we use regex to apply changes more efficiently
+a = (
+  a.str.replace(r".+seen.+", "seen_")
+   .str.replace(r".+rank.+", "rank_")
+   .str.replace(r"(.+favorably.+)", "fav_")
+   .fill_null(strategy = "forward")
+
+   .str.replace("\uFFFD+", "") #this gets rid of the question marks in a diamond characters 
+   .str.strip_chars()
+   .str.to_lowercase()
+   .str.replace_all(" ", "_")
+   .str.replace(r"location(.+)", "location")
+
+)
+a[3] = "star_wars_fan"
+a[30] = "who_shot_first"
+a[31] = "know_expanded_universe"
+a[32] = "expanded_universe_fan"
+a[33] = "star_trek_fan"
+```
+
+<!-- Combine series q and a into one series to be used as column names-->
+
+```{python}
+b = pl.Series(pl.read_csv(data_url, skip_rows = 11, n_rows=1, has_header=False, encoding = 'utf8-lossy').row(0))
+
+b = (
+  b.str.replace(r"Star Wars: (Episode \w+) .+", "${1}")
+   .str.replace("Response", "")
+   .str.replace_all(" ", "_")
+   .fill_null("")
+   .str.strip_chars()
+)
+
+```
+
+```{python}
+#Now combine the two series, each of which contains part of the desired column header
+new_names = (a + b).to_list()
+
+# Read in the data, skipping over the column header rows
+# and use 'new_names' as the column headers
+df = pl.read_csv(data_url, skip_rows=12, has_header=False, new_columns = new_names )
+```
+
+
+<!-- Rather than a simple write up like we have been doing so far, this project requires a more structured approach. You will need to show you have completed the tasks, but will structure the report in a way that is more like a client report. The report will be structured as follows:
+
+ - Executive Summary: This is a high level overview of the analysis, including the problem statement, the data used, and the main findings. It should be concise and to the point, summarizing the key insights/recommendations without going into too much detail. These are usually bullet points, no graphs. PLEASE EXPLICITLY STATE IN THIS SECTION WHETHER YOU DID THE STRETCH OR NOT! 
+ - Methods: this is a high level overview of the methods used in the analysis. This should include an explanation of data preparation steps, especially how you dealt with each categorical variable and why. Showing the resulting or original distribution of variables may be helpful. Describe how you handled missing values and outliers. How did/might your decisions impact results?Explain any feature engineering steps you took. This is also where you will put the graphs you recreated to show you validated the dataset and that it matches the article.
+ - Results: this is a more in-depth explanation of results. A classification report and feature importance graphs belong here.
+ - Conclusion: this is where you will discuss the implication of the results, including any limitations of the analysis, and recommendations for actions/future work. It may feel repetitive to the executive summary, but it should be more detailed and include any additional insights you gained from the analysis. -->
+
+
+## Executive Summary
+
+I used Star Wars survey data to predict if someone’s household income is $50,000 or more per year.
+I cleaned the data and focused on people who had seen at least one Star Wars movie. I used the survey data to train a random forest model.
+The model correctly predicted the income group for 67% of the test data.
+
+
+Stretch: I have not yet completed the stretch task.
+
+
+## Methods
+
+https://chatgpt.com/share/6b136a82-d120-83e8-86bf-17ec6d70c71e
+
+I used AI to correct for different syntax mistakes I had in the process of working though the assignment. I used AI to help me go over Regex syntax to be able to complete every requirement, to learn why I need .str.strip_chars().replace_strict to replace data and to know what I need to import to do the Random Forest Classifier.
+
+
+I cleaned and combined the column headers and kept the people who had seen at least one Star Wars movie. I extracted names and domains from emails, then removed names, email addresses, and IDs. I kept the email domains as a categorical value.
+
+I converted age and income groups into approximate numbers, education into levels from 1–5, and character ratings into scores from 1–5. I converted the remaining categories into 0/1 columns so the model could use them. 
+
+I treated “Unfamiliar” ratings as missing and removed rows with missing income.
+
+I created income_50k to identify incomes of at least $50,000 and removed the original income from the predictors to avoid giving the model the answer. I used 80% of the data for training and 20% for testing, then trained a random forest with 200 trees.
+
+In the following two graphs you can see the recreation of the graphs found in the Star Wars document:
+
+```{python}
+six = df.filter(pl.all_horizontal(pl.col("^seen_Episode_.*$").is_not_null()))
+
+best = { "movie": ["Phantom Menace", "Attack of the Clones", "Revenge of the Sith", "A New Hope", "Empire Strikes Back", "Return of the Jedi"],  "percent": [ 100 * (six[f"rank_Episode_{e}"] == 1).sum() / six.height for e in ["I", "II", "III", "IV", "V", "VI"] ]}
+
+ggplot(best, aes("movie", "percent")) + geom_bar(stat="identity") + coord_flip() + labs(title="What's the Best Star Wars Movie?", x="", y="Percent")
+```
+
+```{python}
+shot = df["who_shot_first"].drop_nulls().value_counts()
+shot = shot.with_columns((100 * pl.col("count") / pl.col("count").sum()).alias("percent"))
+(ggplot(shot.to_dict(as_series=False), aes(x="who_shot_first", y="percent"))+ geom_bar(stat="identity")+ coord_flip())
+```
+
+
+```{python}
+df = pl.read_csv(data_url, skip_rows = 12, has_header = False, new_columns = new_names)
+
+
+```
+
+
+
+```{python}
+dot = r"^([A-Za-z]+)\.([A-Za-z]+)@"
+underscore = r"^([A-Za-z]+)_([A-Za-z]+)@"
+number = r"^([A-Za-z]+)[0-9]+([A-Za-z]+)@"
+df = df.with_columns(
+    pl.coalesce(
+        pl.col("email").str.extract(dot, 1),
+        pl.col("email").str.extract(underscore, 2),
+        pl.col("email").str.extract(number, 2),
+    ).alias("first_name"),
+
+    pl.coalesce(
+        pl.col("email").str.extract(dot, 2),
+        pl.col("email").str.extract(underscore, 1),
+        pl.col("email").str.extract(number, 1),
+    ).alias("last_name"),
+
+    pl.col("email")
+      .str.extract(r"@([^@\s]+)\s*$", 1)
+      .str.to_lowercase()
+      .alias("email_domain")
+      
+)
+df.select(["first_name", "last_name", "email_domain"]).head(5)
+```
+
+
+```{python}
+domains = df["email_domain"].value_counts(sort=True)
+
+domains = domains.with_columns((pl.col("count") / pl.col("count").sum() * 100) .round(2).alias("percentage"))
+
+domains
+```
+
+
+```{python}
+seen = df.filter(pl.any_horizontal(pl.col("^seen_Episode_.*$").is_not_null()))
+
+```
+
+
+```{python}
+seen = seen.with_columns(pl.col("age").str.strip_chars().replace_strict({"18-29":23.5,"30-44":37, "45-60":52.5, "> 60": 65}).alias("age_n")).drop("age")
+
+```
+
+```{python}
+seen = seen.with_columns(pl.col("education").str.strip_chars().replace_strict({"Less than high school degree":1, "High school degree":2, "Some college or Associate degree":3, "Bachelor degree":4, "Graduate degree":5}).alias("education_n")).drop("education")
+
+```
+
+```{python}
+seen = seen.with_columns(pl.col("household_income").str.strip_chars().replace_strict({"$0 - $24,999":12500, "$25,000 - $49,999":37500, "$50,000 - $99,999":75000, "$100,000 - $149,999":125000, "$150,000+":175000}).alias("income_n")).drop("household_income")
+
+```
+
+
+```{python}
+##for column in seen.columns:
+ ##   if column.startswith("fav_"):
+ ##       print(column, seen[column].unique().to_list())
+```
+
+
+```{python}
+ratings = {"Very unfavorably":1, "Somewhat unfavorably":2, "Neither favorably nor unfavorably (neutral)":3, "Somewhat favorably":4, "Very favorably":5, "Unfamiliar (N/A)":None}
+
+seen = seen.with_columns( pl.col("^fav_.*$").replace_strict(ratings)
+)
+
+
+```
+
+
+```{python}
+seen = seen.drop("respondentid", "first_name", "last_name", "email")
+
+seen = seen.to_dummies(cs.all() - cs.numeric())
+
+
+```
+
+```{python}
+
+seen = seen.with_columns ((pl.col("income_n")>= 50000).alias("income_50k"))
+
+seen.select(["age_n", "education_n",  "income_n", "fav_Han_Solo", "fav_Luke_Skywalker", "income_50k"]).head(5)
+```
+
+
+
+## Results
+
+```{python}
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.metrics import accuracy_score
+
+data = seen.drop_nulls("income_50k")
+X = data.drop("income_n", "income_50k").to_numpy()
+y = data["income_50k"].to_numpy()
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+model = RandomForestClassifier(n_estimators=200, random_state=42)
+model.fit(X_train, y_train)
+print(f"Accuracy: {model.score(X_test, y_test)}")
+```
+
+My random forest model correctly predicted 67% of the test data
+
+```{python}
+from sklearn.metrics import classification_report
+predictions = model.predict(X_test)
+
+print(classification_report(y_test, predictions, labels=[False, True],
+target_names=["Below $50,000", "$50,000 or +"]))
+```
+
+```{python}
+importance = pl.DataFrame({"feature": data.drop("income_n", "income_50k").columns,"importance": model.feature_importances_})
+
+importance = importance.sort("importance", descending=True).head(10)
+
+( ggplot(importance.to_dict(as_series=False), aes("feature","importance"))+ geom_bar(stat="identity")+ coord_flip())
+```
+
+The model has a higher recall for people with an income above $50,000, and the most important features of the model to make predictions were age and education.

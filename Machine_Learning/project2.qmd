@@ -1,7 +1,7 @@
 ---
-title: "Client Report - [Insert Project Title]"
-subtitle: "Course DS 250"
-author: "[STUDENT NAME]"
+title: "Client Report -How good is it, really?"
+subtitle: "Unit 4 Task 2"
+author: "Luis Barranca"
 format:
   html:
     self-contained: true
@@ -25,4 +25,125 @@ execute:
     
 ---
 
-### Paste in a template
+```{python}
+import polars as pl
+import numpy as np
+from lets_plot import *
+from sklearn.model_selection import train_test_split
+from sklearn import metrics
+# add the additional libraries you need to import for ML here
+
+LetsPlot.setup_html(isolated_frame=True)
+```
+
+
+```{python}
+# import your data here using polars and the URL
+import polars as pl
+
+url = "https://raw.githubusercontent.com/byuidatascience/data4dwellings/master/data-raw/dwellings_ml/dwellings_ml.csv"
+
+df = pl.read_csv(url)
+```
+
+
+
+## QUESTION 1
+
+1. __Describe the quality of your classification model using 2-3 different evaluation metrics.__ You also need to explain how to define/interpret each of the evaluation metrics you use.  
+
+The report I used to build this uses the accuracy, precision and recall as my evaluation metrics 
+
+My model correctly classified 90% of all test houses. Of houses predicted as before 1980, 92% actually were built before 1980, and of houses predicted as 1980 or later, 87% actually were. Finally, of houses actually built before 1980, my model correctly identified 92%, and of houses actually built in 1980 or later, it correctly identified 86%.
+
+I used AI to help me explaining what each part of the output from my code meant. 
+
+https://chatgpt.com/share/6af2a1be-3fb4-83e8-8de6-e0a6ec29d25b
+
+
+```{python}
+
+
+from sklearn import metrics
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+
+X = df.drop(["before1980", "yrbuilt", "parcel"]).to_numpy()
+y = df["before1980"].to_numpy()
+
+
+X_train, X_test, y_train, y_test = train_test_split( X, y, test_size=0.25, random_state=2, stratify=y)
+
+DT = DecisionTreeClassifier(random_state=2)
+DT.fit(X_train, y_train)
+pred = DT.predict(X_test)
+
+print(metrics.classification_report(y_test, pred))
+
+```
+
+
+## QUESTION 2
+
+1. __Justify your classification model by discussing the most important features selected by your model.__ This discussion should include a plot of permutation importance values for the most important features. Were there any features you thought would be importance but weren't?
+
+I predicted that livearea, numbaths and stories would be important. They are on the top 10m so my intuition was not far from the truth.
+
+AI helped me get examples because I was very lost, and I kind of still am. It helped me to learn how to ge the importance section of my code, as I did not know how to create a table to put my values in. 
+
+```{python}
+from sklearn.inspection import permutation_importance
+from lets_plot import *
+LetsPlot.setup_html(isolated_frame=True)
+
+result = permutation_importance(
+ DT, X_test, y_test
+
+)
+
+importance = pl.DataFrame({
+"feature": df.drop(["before1980", "yrbuilt", "parcel"]).columns,
+"importance": result.importances_mean
+}).sort("importance", descending=True)
+
+ggplot(importance.head(10).to_pandas(), aes(x="feature", y="importance")) + geom_bar(stat="identity")
+
+
+```
+
+## QUESTION 3
+
+1. __For the 3 most important features, explain their relationship to the target variable. Use a plot to illustrate the relationship.__ (3 plots minimum)
+
+I used AI to help me fix the code for basement. Basement column has more values than 1 and 0, which was causing problems for me at first. I also used AI to remind me how to use ggplot to graph a plot.
+
+
+```{python}
+sum = df.group_by("arcstyle_ONE-STORY").agg((pl.col("before1980").mean()*100).alias("percent_before1980"))
+()
+ggplot(sum.to_pandas(), aes(x="arcstyle_ONE-STORY", y="percent_before1980")) + geom_bar(stat="identity")
+
+```
+
+Approximately 93% of houses with only one floor were built before 1980, compared with 43% of houses built with more floors. Older houses tend to have only one floor.
+
+```{python}
+summ = df.group_by("gartype_Att").agg((pl.col("before1980").mean()*100).alias("percent_before1980"))
+()
+ggplot(summ.to_pandas(), aes(x="gartype_Att", y="percent_before1980")) + geom_bar(stat="identity")
+
+```
+
+75% of houses before 1980 did not have a garage, which help us know that houses with garages are newer. 
+
+```{python}
+summa = df.with_columns(pl.when(pl.col("basement") > 0).then(pl.lit("Has basement")).otherwise(pl.lit("No basement")).alias("basement_group")).group_by("basement_group").agg((pl.col("before1980").mean() * 100).alias("percentage_before1980"))
+
+ggplot(summa.to_pandas(), aes(x="basement_group", y="percentage_before1980")) + geom_bar(stat="identity")
+```
+
+
+Approximately 65% of houses built before 1980 were built with a basement, which suggests that older houses tend to have a basement. 
+This one is odd because the difference is not big at all compared to houses without a basement.

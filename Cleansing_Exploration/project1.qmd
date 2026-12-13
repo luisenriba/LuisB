@@ -1,7 +1,7 @@
 ---
-title: "Client Report - [Insert Project Title]"
-subtitle: "Course DS 250"
-author: "[STUDENT NAME]"
+title: "Client Report - Exploring Names"
+subtitle: "Unit 1 Task 1"
+author: "Luis Barranca"
 format:
   html:
     self-contained: true
@@ -25,4 +25,137 @@ execute:
     
 ---
 
-### Paste in a template
+```{python}
+import polars as pl
+import numpy as np
+from lets_plot import *
+
+LetsPlot.setup_html(isolated_frame=True)
+
+
+```
+
+
+
+
+## QUESTION 1
+
+__What was the earliest year that the name ‘Felisha’ was used?__
+
+The earliest year that the name Felisha was used was back in 1964, where 20 people used it. 
+
+I used a query that showed me in descending order the years where the name Felisha was used. 
+
+
+AI use reflection_
+
+**Link** to the original chat:
+
+https://chatgpt.com/share/6ab494f6-e0bc-83e8-b468-bb52c2922092
+
+**The Process** How exactly did you use the tool?
+
+I sent ChatGPT a screenshot of my work and the instructions, and then I asked it if there is a better or more efficient way to follow the instructions without taking into consideration my code. 
+
+It then gave me an example of how to make a better code where I only showed the earliest year where the name Felisha was used. My code only shows all years where Felisha is used and I just observed what was the earliest year. 
+
+**The Impact**  How did using AI impact your learning?
+It showed me how to further filter to get the specific answer I need.
+
+```{python}
+import polars as pl
+
+df = pl.read_csv("/Users/luis/Downloads/7th Sem/8th Sem/9th Semester/ds250/names_year_csv.csv")
+df.head()
+
+df.filter(pl.col("name")=="Felisha")
+
+```
+
+
+## QUESTION 2
+
+__What year had the most babies named 'David'? How many babies were named 'David' that year?__
+
+The year that had the most babies named David was 1955 with 86389 babies using it.  
+
+I used a filter with the name david, a sort for the total column and used head(1) to only see the top row.    
+
+_AI use reflection_
+
+**Link** to the original chat:
+
+https://chatgpt.com/share/6ab494f6-e0bc-83e8-b468-bb52c2922092
+
+**The Process** How exactly did you use the tool?
+
+I was having problems with the sorting because it was not showing the year where the most Davids were born. With the help of AI I learned that I could use descending = True to get the result I need
+
+**The Impact**  How did using AI impact your learning?
+It helped me to know why my code was not working and gave me different options on how to solve it. 
+
+```{python}
+# Q2
+df.filter(pl.col("name")=="David").sort("Total", descending = True).head(1)
+
+```
+
+
+## QUESTION 3
+
+__What year did your name hit its peak? How many babies were named your name in that year?__
+
+The year where the most Luis were born was in 2007. I was surprised, I didn't think my name would be on this list. I used the same code as in the last question with the difference of using a different name.
+
+_AI use reflection_
+    
+**Link** to the original chat:
+
+I did not use AI for this question, I just changed a value on my last code.
+
+**The Process** How exactly did you use the tool?
+
+I did not use AI for this question, I just changed a value on my last code.
+
+**The Impact**  How did using AI impact your learning?
+
+I did not use AI for this question, I just changed a value on my last code.
+
+
+```{python}
+df.filter(pl.col("name")=="Luis").sort("Total", descending = True).head(1)
+
+
+```
+
+
+## QUESTION 4
+
+In the most recent year, what was the most common female name in Utah?__ 
+
+Because the dataset does not include sex, I cannot identify female names with certainty. Based on the common use of the names in the results, I assume Olivia is the first female name listed. In 2024, Olivia was the most common assumed female name in Utah, with 215 babies given that name.
+
+
+AI use reflection_
+
+**Link** to the original chat:
+
+https://chatgpt.com/share/6ab494f6-e0bc-83e8-b468-bb52c2922092
+
+**The Process** How exactly did you use the tool?
+
+I tried using AI to show me how to find the female name in my dataset, but it helped me to realize that there is not a way to filter through sex. It also helped me to know how to sort through more than one column. At first, I was having trouble finding out how to sort through both columns.
+
+**The Impact**  How did using AI impact your learning?
+
+It helped me not to loose time looking for a sex column because it does not exist.
+It also showed me that i can just separate with a comma the column names in sort if I want to sort by more than a single column
+
+```{python}
+# Q5
+df.filter(pl.col("UT")> 0).sort(["year", "UT"], descending = [True, True])
+
+```
+
+
+---

@@ -1,7 +1,7 @@
 ---
-title: "Client Report - [Insert Project Title]"
-subtitle: "Course DS 250"
-author: "[STUDENT NAME]"
+title: "Client Report - Famous Names"
+subtitle: "Unit 1 Task 3"
+author: "[Luis Barranca]"
 format:
   html:
     self-contained: true
@@ -25,4 +25,130 @@ execute:
     
 ---
 
-### Paste in a template
+```{python}
+import polars as pl
+import numpy as np
+from lets_plot import *
+
+LetsPlot.setup_html(isolated_frame=True)
+```
+
+```{python}
+
+df = pl.read_csv(
+    "/Users/luis/Downloads/7th Sem/8th Sem/9th Semester/ds250/names_year_csv.csv"
+)
+
+```
+
+
+
+## QUESTION 1
+
+<!-- Make sure at least one of your charts includes reference marks!! -->
+
+__Make a new column that represents the total number of babies with your name for only those states in which you have lived. (If you have only ever lived in one state, pick at least one other state so you get practice summing across columns). Make a graph displaying that total for your name over time.__
+
+
+
+
+
+
+_type your results and analysis here_
+
+Based on our graph we can suggest that the year where the most babies named Luis in Utah and Idaho is 2007 with around 110 babies. After its highest peak in 2007 it has a large decline in numbers. The red line marks the year I was born, 2002. 
+
+_AI use reflection_
+**Link** to the original chat:
+
+https://chatgpt.com/share/6abddfaa-6638-83e8-bbe4-a7aa34a2c339
+
+**The Process** How exactly did you use the tool?
+
+I had problems with the parentheses. I closed them too early and I could not get the graph to display correclty. With the help of AI, i realized where my mistake was and I corrected it.
+
+**The Impact**  How did using AI impact your learning?
+
+It helped me learn to recognize where I open parentheses, so I can make sure to close them correctly and avoid errors and wasted time later.
+
+
+```{python}
+luis_states = (
+df
+.filter(pl.col("name") == "Luis")
+.with_columns((pl.col("UT") + pl.col("ID")).alias("luis.total"))
+)
+```
+
+
+
+
+`
+```{python}
+ggplot(luis_states,aes(x="year", y = "luis.total")) + geom_line() + labs(title = "Babies named Luis where I have lived", x = "Year", y = " Number of babies named Luis") + geom_vline(xintercept = 2002, color = "red") + scale_x_continuous(
+    breaks=[1920, 1940, 1960, 1980, 2000, 2020],
+    labels=["1920", "1940", "1960", "1980", "2000", "2020"]
+)
+```
+
+## QUESTION 2
+
+1. __Let's look at a name that is special for members of the church: Brigham. For each year, calculate what proportion of babies named Brigham were born in Idaho and Utah? Make a graph displaying the proportion over time.__  
+
+It looks like the name Brigham was very rare during the 1970s until the 1990s, and if someone was named Brigham, it was in Utah or Idaho. In recent years, Idaho and Utah account for around 50% of all babies named Brigham in the US. It is important to note that as few people have been named Brigham, small changes in numbers can change the proportion a lot.
+
+
+_AI use reflection_
+**Link** to the original chat:
+
+https://chatgpt.com/share/6abddfaa-6638-83e8-bbe4-a7aa34a2c339
+
+**The Process** How exactly did you use the tool?
+
+I was very confused on how to make a division, and AI gave me the guidance and examples I needed. I also thought at first that my graph was incorrect because of the big changes it suddenly had, but AI told me I was correct.
+
+**The Impact**  How did using AI impact your learning?
+It helped me to learn stuff that I could have found in the book, but not as with many examples as I can get with the help of AI. It also gave me confidence that my process and results were correct when I thought they were not. 
+
+```{python}
+brigham = (df.filter(pl.col("name") == "Brigham")
+.with_columns(((pl.col("ID") + pl.col("UT")) / pl.col("Total")). alias("proportion")))
+
+ggplot(brigham, aes (x = "year", y = "proportion")) + geom_line() + labs (title = "Proportion of babies named Brigham", x = "Year", y = " Proportion ") + scale_x_continuous(
+    breaks=[1920, 1940, 1960, 1980, 2000, 2020],
+    labels=["1920", "1940", "1960", "1980", "2000", "2020"]
+)
+ 
+
+```
+
+
+<!-- Make sure at least one of your charts includes reference marks!! -->
+
+## QUESTION 3
+
+1. __Consider doing some data validation. For the name David, calculate a sum of all 50 states and District of Columbia for each year. Now compare that total to the value in the 'Total' column. In which years, if any, do they not agree?__
+
+After doing a query that sums horizontally every column and compares it with the total we can affirm that there is not any value in the Total column that is not the same as the count of all babies named David in every state in the US.
+
+_AI use reflection_
+**Link** to the original chat:
+
+https://chatgpt.com/share/6abddfaa-6638-83e8-bbe4-a7aa34a2c339
+
+**The Process** How exactly did you use the tool?
+
+I struggled a lot with this one, the book does not show how to do this and we were not taught in class. I had to ask to AI how to sum horizontally and how I could solve this problem. After getting instruction from AI and watching examples I was able to do this query. I had to get help from AI to correct it many times.
+
+**The Impact**  How did using AI impact your learning?
+It helped me to learn a topic that I was not taught in class or the book. I would have been in great trouble and frustration otherwise. 
+
+
+```{python}
+# Q3
+
+david_check = (df.filter(pl.col("name") == "David").with_columns(pl.sum_horizontal( pl.all().exclude(["name", "year", "Total"])).alias("state_sum")).filter(pl.col("state_sum") != pl.col("Total")).select("year", "Total", "state_sum")
+)
+david_check
+
+```

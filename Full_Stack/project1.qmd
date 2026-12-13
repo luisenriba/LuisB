@@ -1,7 +1,7 @@
 ---
-title: "Client Report - [Insert Project Title]"
-subtitle: "Course DS 250"
-author: "[STUDENT NAME]"
+title: "Client Report - Baseball Database"
+subtitle: "Unit 3 Task 1"
+author: "Luis Barranca"
 format:
   html:
     self-contained: true
@@ -25,4 +25,79 @@ execute:
     
 ---
 
-### Paste in a template
+```{python}
+import polars as pl
+import numpy as np
+import sqlite3
+from lets_plot import *
+
+LetsPlot.setup_html(isolated_frame=True)
+```
+
+
+```{python}
+# Learn morea about Code Cells: https://quarto.org/docs/reference/cells/cells-jupyter.html
+
+# Include and execute your code here
+
+sqlite_file = "/Users/luis/Downloads/7th Sem/8th Sem/9th Semester/ds250/lahmansbaseballdb.sqlite"
+
+# this file must be in the same location as your .qmd or .py file
+con = sqlite3.connect(sqlite_file)
+```
+
+```{python}
+# Include and execute your code here
+
+# The code below uses some basic SQL code to read in the entire 'batting' table in the database and store it in a polars dataframe called 'results'. You must write polars code to manipulate the results dataframe to address the task.
+
+q = """
+    SELECT *
+    FROM batting
+    """
+results = pl.read_database(q, con, infer_schema_length=None) 
+# What does infer_schema_length = None do?
+results
+```
+
+## QUESTION 1
+
+__Use the provided code above to read in the batting table. Then, with Python Polars manipulate the 'results' dataframe to calculate the number of at bats and the batting average for each year a player played. Filter the data frame to only include players with at least 10 at bats that year. Sort the dataframe from highest batting average to lowest, and then by playerid alphabetically. Show the top 5 results in your report.__
+
+Note: A batting average is meant to measure how often a player puts the ball in play and gets to base safely. For this task, use a simplified version of batting average defined as the sum of hits (labeled 'H') divided by number of at bats (labeled 'AB').
+
+
+After grouping the players by season and getting their batting averages we can see that Manny Mota had the highest barring average with 0.643 in 1974. The next highest was Maikel Caruso with an average of 0.636 in 2013.
+
+
+https://chatgpt.com/share/6ad981ad-8894-83e8-ad34-09d65ad9a762
+
+I used AI to correct my query. I was having problems with parenthesis. It helped me know where my mistake was.
+
+```{python}
+q1 =(results.group_by(["playerID", "yearID"])).agg(pl.col("AB").sum().alias("bats"),pl.col("H").sum().alias("hits")).filter(pl.col("bats") >= 10).with_columns((pl.col("hits")/pl.col("bats")).alias("batting average")).sort(["batting average", "playerID", "yearID"], descending = [True, False, False]
+).head(5)
+
+q1
+```
+
+
+## QUESTION 2
+
+__Use the provided code above to read in the batting table. Then, with Python Polars manipulate the 'results' dataframe to calculate the batting average for each player over their entire career (all years combined). Only include players with at least 100 at bats over their entire career. Sort the dataframe from highest batting average to lowest, and then by playerid alphabetically. Show the top 5 results in your report.__ 
+
+Note: A batting average is meant to measure how often a player puts the ball in play and gets to base safely. For this task, use a simplified version of batting average defined as the sum of hits (labeled 'H') divided by number of at bats (labeled 'AB').
+
+Ty Cobb had the highest career batting average in the dataset at 0.3663 with 4189 hits in 11436 bats. The second best one was Ross Barnes with an average of 0.3597. All the players in the top five had way more than 100 careers at bats. 
+https://chatgpt.com/share/6ad981ad-8894-83e8-ad34-09d65ad9a762
+
+I did not use AI for this question.
+
+```{python}
+q2 =(results.group_by(["playerID"])).agg(pl.col("AB").sum().alias("bats"),pl.col("H").sum().alias("hits")).filter(pl.col("bats") >= 100).with_columns((pl.col("hits")/pl.col("bats")).alias("career batting average")).sort(["career batting average", "playerID"], descending = [True, False]
+).head(5)
+q2
+```
+
+
+
