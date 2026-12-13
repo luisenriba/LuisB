@@ -1,89 +1,73 @@
 ---
 layout: cv
-title: Isaac Newtons's CV
+title: "Luis Barranca"
+subtitle: "Data Analyst and Economics Student"
+pagetitle: "Luis Barranca — Résumé"
+toc: false
+format:
+  html:
+    embed-resources: true
 ---
-# Isaac Newton
-Physicist, Mathematician, Cambridge professor.
 
-<div id="webaddress">
-<a href="isaac@applesdofall.org">isaac@applesdofall.org</a>
-| <a href="http://en.wikipedia.org/wiki/Isaac_Newton">My wikipedia page</a>
-</div>
-
-
-## Currently
-
-Standing on the shoulders of giants
-
-### Specialized in
-
-Laws of motion, gravitation, minting coins, disliking [Robert Hooke](http://en.wikipedia.org/wiki/Robert_Hooke)
-
-
-### Research interests
-
-Cooling, power series, optics, alchemy, planetary motions, apples.
-
+::: {#webaddress}
+[luisbarrancatrejo@gmail.com](mailto:luisbarrancatrejo@gmail.com) · [(208) 419-6054](tel:+12084196054) 
+:::
 
 ## Education
 
-`1654-1660`
-__The King's School, Grantham.__
+**Brigham Young University–Idaho**, Rexburg, Idaho  
+Bachelor of Science in Economics · Expected December 2027
 
-`June 1661 - now`
-__Trinity College, Cambridge__
+- GPA of 3.9/4.0
+- Minor in Data Science and certificate in Statistics
+- BYU–Idaho Academic Grant, 2023–2027
+- Economics Society member
 
-- Sizar
+## Experience
 
-`1667 - death`
-__Trinity College, Cambridge__
+### Data Analyst
 
-- Fellow
+**Brigham Young University–Idaho**, Rexburg, Idaho  
+*October 2025 – Present*
 
+- Use SQL and Power BI to analyze 20+ datasets and produce reports for 5+ departments making academic and operational decisions.
+- Present findings to 5+ department heads and clients and revise reports based on their feedback.
 
+### Fuel Supply and Distribution Intern
 
-## Awards
+**Maverik Inc.**, Salt Lake City, Utah  
+*June 2026 – August 2026*
 
-`2012`
-President, *Royal Society*, London, UK
+- Built an Excel dashboard that compared supply and demand across 40+ fuel supply groups and 800+ stores to help planners identify allocation risks.
+- Used SQL to compare monthly purchases with committed volumes across 194 active fuel supply contracts. Flagged underused agreements and missing volume data for supplier review.
+- Created 7+ DAX measures in Power BI to forecast demand and compare year-over-year trends across stores, products, and supply groups.
 
-Associate, *French Academy of Science*, Paris, France
+### Call Center Representative
 
+**Brigham Young University–Idaho**, Rexburg, Idaho  
+*January 2024 – October 2025*
 
+- Helped 25+ clients daily, resolved service issues, and maintained a 90% satisfaction rate.
+- Documented 1,000+ customer interactions and tracked recurring issues to identify opportunities for service improvements.
 
-## Publications
+## Selected Projects
 
-<!-- A list is also available [online](http://scholar.google.co.uk/citations?user=LTOTl0YAAAAJ) -->
+**GrowBuddy** · SQL  
+Designed a 10-table relational database linking crop production, inventory, and distribution records for supply chain tracking and operational reporting.
 
-### Journals
+**Mutual Fund Analysis** · Power BI  
+Built dashboards to compare risk and performance across 10,000+ financial instruments.
 
-`1669`
-Newton Sir I, De analysi per æquationes numero terminorum infinitas. 
+**NAFTA Trade Impact Analysis** · R  
+Used multiple regression to examine the relationship between NAFTA and U.S. export growth across 20 years of industry data.
 
-`1669`
-Lectiones opticæ.
+## Skills
 
-etc. etc. etc.
+**Technical tools**  
+Excel, SQL, Power BI, DAX, Python, R, Tableau, VBA
 
-### Patents
+**Analytics**  
+Statistical modeling, regression analysis, data visualization, forecasting, process improvement
 
-`2012`
-Infinitesimal calculus for solutions to physics problems, [SMBC](http://www.techdirt.com/articles/20121011/09312820678/if-patents-had-been-around-time-newton.shtml) patent 001
-
-
-## Occupation
-
-`1600`
-__Royal Mint__, London
-
-- Warden
-- Minted coins
-
-`1600`
-__Lucasian professor of Mathematics__, Cambridge University
-
-
-
-<!-- ### Footer
-
-Last updated: May 2013 -->
+**Relevant coursework**  
+Business Analytics, Data Science Programming, Applied Linear Regression, Econometrics, Intermediate Statistics
